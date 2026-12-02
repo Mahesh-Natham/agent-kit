@@ -12,6 +12,7 @@ Work through the steps below. Ask before anything that overwrites, deletes, send
 | `ports/agents-md/` | The same skills already adapted to the `AGENTS.md` / `.agents/` layout (used for Antigravity) | Yes |
 | `routines/` | Scheduled cloud agents: `routines.json` (schedule, model, connectors, tools) and one prompt `.md` each | The prompts are plain text; the scheduler differs per tool |
 | `plugins/plugins.json` | Claude Code plugins that were enabled, and their marketplaces | Claude Code only |
+| `plugins/own/` | The owner's own Claude Code plugins. This repo is their marketplace (`.claude-plugin/marketplace.json`, name `agent-kit`) | Claude Code only |
 | `plugins/vendor/` | Plugin marketplaces that existed only on the old disk, copied here so they can be installed | Claude Code only |
 | `memory/` | The owner's profile, projects and working preferences (one fact per file) | Yes. Load it as context or as user memory |
 | `scripts/install.ps1` | Installer for Claude Code on Windows | Claude Code |

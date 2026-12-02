@@ -14,7 +14,8 @@
                            "research-router@token-saving-mods":  true,
                            "efficient-browser-use@token-saving-mods":  true,
                            "mods@token-saving-mods":  true,
-                           "savings-proof@token-saving-mods":  true
+                           "savings-proof@token-saving-mods":  true,
+                           "context-handoff@agent-kit":  true
                        },
     "marketplaces":  {
                          "hellosverre-mods":  {
@@ -58,6 +59,12 @@
                                                                   "source":  "directory",
                                                                   "path":  "C:\\Users\\mahes\\Downloads\\token-saving-mods"
                                                               }
-                                               }
+                                               },
+                         "agent-kit":  {
+                                           "source":  {
+                                                          "source":  "github",
+                                                          "repo":  "Mahesh-Natham/agent-kit"
+                                                      }
+                                       }
                      }
 }

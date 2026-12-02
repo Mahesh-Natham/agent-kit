@@ -1,0 +1,6 @@
+{
+  "name": "context-handoff",
+  "version": "0.1.0",
+  "description": "Watches real context usage, offers a one-click handoff to a fresh chat at a good stopping point, and learns from each handoff.",
+  "types": "./types/index.d.ts"
+}

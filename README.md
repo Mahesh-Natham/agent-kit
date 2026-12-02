@@ -13,6 +13,9 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
   - daily deadline scan to calendar reminders, 09:00 IST;
   - Sunday weekly review email, 09:00 IST;
   - tech-radar news brief, 08:00 and 19:00 IST.
+- **My own plugins** (`plugins/own/`, listed in `.claude-plugin/marketplace.json`):
+  - `context-handoff`: watches context size, offers a one-click handoff to a fresh chat, and learns from each handoff.
+    Install: `/plugin marketplace add Mahesh-Natham/agent-kit`, then `/plugin install context-handoff@agent-kit`.
 - **Plugins** (`plugins/`): ponytail, taste-skill, skins, reflect-mod, the token-saving mods and others. Local-only marketplaces are copied into `plugins/vendor/`.
 - **Memory** (`memory/`): who I am, my projects and how I like to work.
 - **Ports** (`ports/agents-md/`): versions for tools that use `AGENTS.md` (Antigravity).
