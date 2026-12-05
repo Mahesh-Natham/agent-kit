@@ -1,0 +1,1 @@
+2026-12-05T13:12:38.299Z fb42529d failed at step 1: handoff: $.session.messages is not available in this mode: no session is bound in this process (the REPL has not mounted and no headless session is built); catc
