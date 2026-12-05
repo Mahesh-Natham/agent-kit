@@ -1,6 +1,6 @@
 ---
-name: handoff
-description: Write a handoff file so a brand-new chat can continue the current work without the old conversation. Use whenever the context-handoff mod asks for a handoff, the user runs /handoff, or the user says things like "context is getting long", "let's start a fresh chat", "summarize for a new session", "wrap up so I can continue later", "save where we are", or is about to stop for the day mid-task. Prefer this over a loose chat summary any time the work will continue somewhere else.
+name: write-handoff
+description: Write a handoff file so a brand-new chat can continue the current work without the old conversation. Use whenever the context-handoff mod asks for a handoff, the user runs /context-handoff, or the user says things like "context is getting long", "let's start a fresh chat", "summarize for a new session", "wrap up so I can continue later", "save where we are", or is about to stop for the day mid-task. Prefer this over a loose chat summary any time the work will continue somewhere else.
 ---
 
 # Handoff

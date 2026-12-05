@@ -30,7 +30,7 @@ const isDismissed = atom({ plugin: 'context-handoff', key: 'isDismissed' } as co
 const pendingResume = atom({ plugin: 'context-handoff', key: 'pendingResume' } as const, null as string | null)
 
 const WRITE_PROMPT =
-  'Context is getting large. Use the context-handoff "handoff" skill now: ' +
+  'Context is getting large. Use the context-handoff "write-handoff" skill now: ' +
   `write a handoff file under ${DIR}/ so a fresh chat can continue this work. ` +
   'Stop after writing it and tell me the file path.'
 
@@ -128,18 +128,46 @@ async function openFreshChat($: any, prompt: string) {
   }
 }
 
+// --- writing the handoff ---------------------------------------------------
+
+let writingSince = 0
+
+async function startWriting($: any) {
+  writingSince = await $.clock.now()
+  await update($, handoffPath, () => null)
+  await update($, phase, () => 'writing' as Phase)
+  await $.prompt.submit({ text: WRITE_PROMPT })
+}
+
+async function newestSince($: any, since: number): Promise<string | null> {
+  try {
+    if (!(await $.fs.exists(DIR))) return null
+    const files = (await $.fs.list(DIR)).filter(
+      (f: any) => f.kind === 'file' && f.name.endsWith('.md') && f.name !== 'LEARNINGS.md' && f.mtimeMs >= since - 5_000,
+    )
+    const newest = [...files].sort((a: any, b: any) => b.mtimeMs - a.mtimeMs)[0]
+    return newest ? `${DIR}/${newest.name}` : null
+  } catch {
+    return null
+  }
+}
+
 // --- hooks ------------------------------------------------------------------
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({
-      name: 'handoff',
-      description: 'Write a handoff file now and get a button to open a fresh chat from it',
-    })
-    await $.command.register({
-      name: 'handoff-stats',
-      description: 'Show context-handoff thresholds and what it has learned',
-    })
+    // Each name on its own: one refused name (another mod already owns it)
+    // must not take the rest of startup down with it.
+    for (const spec of [
+      { name: 'context-handoff', description: 'Write a handoff now, then open a fresh chat from it with one Enter' },
+      { name: 'context-stats', description: 'Show context-handoff thresholds and what it has learned' },
+    ]) {
+      try {
+        await $.command.register(spec)
+      } catch (err) {
+        $.ui.log(`context-handoff: /${spec.name} not added (${String(err).slice(0, 120)})`)
+      }
+    }
 
     // A fresh session with a recent unused handoff: offer to resume from it.
     try {
@@ -159,16 +187,15 @@ export const register: Register = on => {
     }
 
     return next(e)
-  })
+  }).catch(($, e, next) => next(e))
 
-  on('command.run', { command: 'handoff' }, async $ => {
+  on('command.run', { command: 'context-handoff' }, async $ => {
     await learnFromAccept($, await read($, usage))
-    await update($, phase, () => 'writing' as Phase)
-    void $.prompt.submit({ text: WRITE_PROMPT })
+    await startWriting($)
     return { text: 'Writing a handoff…' }
   })
 
-  on('command.run', { command: 'handoff-stats' }, async $ => {
+  on('command.run', { command: 'context-stats' }, async $ => {
     const t = await thresholds($)
     const u = await read($, usage)
     const history = ((await $.store.get('history')) as any[] | undefined) ?? []
@@ -200,20 +227,31 @@ export const register: Register = on => {
     if ((e as any).agentId !== undefined) return done
 
     const { context } = await $.session.usage()
-    if (context.tokens !== undefined) {
+    if (context.tokens !== undefined && context.window > 0) {
       const u: Usage = { tokens: context.tokens, percent: context.percent ?? 0, window: context.window }
       await update($, usage, () => u)
       $.ui.status(`ctx ${Math.round(u.tokens / 1000)}k · ${u.percent}%`)
     }
 
-    const p = await read($, phase)
-    if (p === 'writing' && (await read($, handoffPath))) await update($, phase, () => 'ready' as Phase)
+    // The handoff turn ended: find its file even if it was not written with
+    // the Write tool, and never leave the row stuck on "Writing…".
+    if ((await read($, phase)) === 'writing') {
+      const found = (await read($, handoffPath)) ?? (await newestSince($, writingSince))
+      if (found) {
+        await update($, handoffPath, () => found)
+        await update($, phase, () => 'ready' as Phase)
+      } else {
+        await update($, phase, () => 'idle' as Phase)
+        $.ui.toast('No handoff file was written. Try /context-handoff again.')
+      }
+    }
 
     return done
-  })
+  }).catch(($, e, next) => next(e))
 
   // The row above the prompt.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if ((e.props as any).isCollapsed) return next(e)
     if ((e.props as any).hasSurvey) return next(e)
     const { Box, Button, Input, Text } = $.ui.resolve(e)
 
@@ -285,8 +323,7 @@ export const register: Register = on => {
           label="Write handoff"
           onPress={async () => {
             await learnFromAccept($, u)
-            await update($, phase, () => 'writing' as Phase)
-            await $.prompt.submit({ text: WRITE_PROMPT })
+            await startWriting($)
           }}
         />
         <Button key="snooze" label="Later" onPress={() => update($, snoozeUntil, () => u.tokens + SNOOZE_TOKENS)} />
@@ -302,5 +339,5 @@ export const register: Register = on => {
         )}
       </Box>
     )
-  })
+  }).catch(($, e, next) => next(e))
 }

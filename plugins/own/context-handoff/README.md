@@ -26,7 +26,7 @@ end of a turn, and opens that chat for you with one Enter. It also learns over t
   window sizes change.
 
 ## Commands
-- `/handoff`: write a handoff now.
-- `/handoff-stats`: current thresholds, handoffs taken, and the dismiss streak.
+- `/context-handoff`: write a handoff now.
+- `/context-stats`: current thresholds, handoffs taken, and the dismiss streak.
 
 Handoff files are added to `.git/info/exclude` (local only), so they're never committed by accident.
