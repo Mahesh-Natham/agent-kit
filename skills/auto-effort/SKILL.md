@@ -1,48 +1,32 @@
 ---
 name: auto-effort
-description: Matches this session's reasoning effort to the work, so high effort is not wasted on basic tasks. It drops the session to low for small edits, renames, quick lookups and running commands, and raises it back to high for planning, design, debugging and new builds, using the desktop app's set_session_effort tool. Use this at the start of every task in the Claude desktop app, whenever the kind of work changes (from planning to small edits, or from edits back to something hard), and when the user says things like "this is a waste of effort", "switch to low" or "think harder", even if they never mention effort.
+description: Edge cases for Mahesh's automatic effort rule (the main low/high table lives in the global CLAUDE.md). Use when it's unclear whether to switch this session's effort, when a switch was refused or lowered, when a basic task turns tricky halfway, when a request mixes planning and small edits, or when the user says things like "this is a waste of effort", "switch to low", "think harder" or "why didn't it switch".
 ---
 
-# Auto effort
+# Auto effort: edge cases
 
-Mahesh runs Opus 5.5 and starts sessions on **high** effort, so the first planning and thinking goes well. Later in the same chat the work often turns into small file edits, and high effort then burns usage for nothing. This skill makes Claude notice that and switch, so he doesn't have to remember.
+The global `CLAUDE.md` holds the everyday rule: check the effort once per chat, low for basic work, high for hard work, and switch once when the kind of work changes. This file is for the cases that rule doesn't settle. Mahesh is on Opus 5.5 with tight usage, and every switch costs him an approval click, so aim for few switches that are clearly right.
 
-## How the switch works
+## Tools
 
-- Tool: `mcp__ccd_session_mgmt__set_session_effort` with `session_id: "self"` and `effort: "low"` or `"high"`. It is a deferred tool: load it first with ToolSearch `select:mcp__ccd_session_mgmt__set_session_effort` (do this only when you actually decide to switch).
-- It applies from the **next model request**, which includes the next tool-call step in the same turn. So switching at the start of a multi-step task pays off right away. Switching just before a one-line answer saves nothing.
-- The app shows Mahesh an **approval prompt** for each change. He chose to approve each one, so every switch costs him a click. That's why switches should be rare and clearly worth it.
-- His standing rule in `~/.claude/CLAUDE.md` is his permission to make these changes. Never change the **model**, only the effort.
-- If you don't know the current level (for example, early in a chat), check with `mcp__ccd_session_mgmt__get_session` `"self"` (its `effort` field) before switching. After that, remember what you set during the conversation instead of checking again.
+- `mcp__ccd_session_mgmt__get_session` with `"self"` gives the current `effort`. It needs no approval.
+- `mcp__ccd_session_mgmt__set_session_effort` with `session_id: "self"` sets it. It applies from the next model request, which includes the next tool step in the same turn.
+- Both are deferred tools. Load them with one ToolSearch call: `select:mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__set_session_effort`.
 
-## Basic or hard?
+## Edge cases
 
-**Basic → low.** The path is already clear and the work is mechanical:
-- small edits to a file you already understand: change a value, fix a typo, rename, reword a line, add an item that follows an existing pattern
-- running a script, test or command and reporting the result
-- reading a file or value and answering a factual question about it
-- formatting, moving or copying files, updating a list or table
-- applying a fix that was already decided earlier in the chat
-
-**Hard → high.** Judgment, design or diagnosis is needed:
-- planning a new project, skill, VI, document or feature; choosing an approach or technology
-- debugging something whose cause is unknown, or a test that fails for a reason nobody has found
-- restructuring a large file, or changing something many other parts depend on
-- writing something customer-facing or long that has to be right the first time (a datasheet, manual or paper section)
-- anything that has already gone wrong twice at low
-
-When it's unclear, leave the level as it is. A wrong switch costs a click and maybe a weaker answer. A missed switch only costs a little extra usage.
-
-## When to switch
-
-1. At the start of each new request, judge whether it's basic or hard.
-2. Switch only when the judgment differs from the current level **and** the work ahead is more than a quick reply (several tool calls or files). Don't flip back and forth inside one task.
-3. If a "basic" task turns out to be tricky (an edit breaks something and the cause is unclear), switch back to high before digging in.
-4. When you switch, tell Mahesh in one plain line, e.g. "Switching to low effort: these are small edits." That way the approval prompt makes sense to him.
+- **Mixed request** ("plan the next phase, then rename these files"): go by the hardest part, and drop to low only once the planning is done and the remaining steps are mechanical.
+- **A basic task turns tricky** (an edit breaks something and the cause is unclear): switch to high before you dig in, not after two failed tries.
+- **Only a one-line reply needed:** still switch if the level is wrong. The switch sets up the rest of the chat even though this reply runs at the old level.
+- **Switch refused or lowered by the app:** accept the level the result names, mention it in one line, and don't retry in that chat.
+- **User denies the approval prompt:** take that as "stay here" until the kind of work clearly changes again.
+- **User sets the effort themselves** (in the app or by asking): their choice wins. Don't switch away from it unless the work changes kind.
+- **Subagents and helpers** (refine, Explore): they have their own model and effort. This rule covers only the main session.
+- **Not the desktop app** (terminal CLI, no `set_session_effort` tool): say once that the user can type `/effort low` or `/effort high`, then don't bring it up again.
 
 ## Examples
 
-- Session on high, request: "change the baud rate in config.py to 115200". This is a single edit, and the switch would only take effect after the edit is done, so just do it. No switch.
-- Session on high, request: "now update the units in all six of these VIs' labels the same way". This is mechanical and has many steps, so switch to low first.
-- Session on low, request: "the COM test fails with a timeout and I don't know why". The cause is unknown, so switch to high first.
-- Session on low, request: "plan the next phase of the rebuild". This is planning, so switch to high.
+- New chat on medium, "how are you": the work is basic, so switch to low. One line: "Switching to low effort: just chatting."
+- On low, "the COM test times out and I don't know why": the cause is unknown, so switch to high first.
+- On high, after a plan is agreed, "ok update all six VIs' labels": the work is mechanical and has many steps, so switch to low.
+- On low, "change the baud rate to 115200": it's basic and already low, so there's nothing to do.
