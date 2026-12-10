@@ -29,7 +29,7 @@ def edge_print(src, out):
     sys.exit("Edge produced no PDF (close stray msedge --headless processes and retry)")
 
 def chapters(htm):
-    return [re.sub(r"<[^>]+>", " ", m).split() for m in re.findall(r'<h1 class="chapter"[^>]*>(.*?)</h1>', htm, re.S)]
+    return [html.unescape(re.sub(r"<[^>]+>", " ", m)).split() for m in re.findall(r'<h1 class="chapter"[^>]*>(.*?)</h1>', htm, re.S)]
 
 def chapter_pages(doc, chaps):
     """Page index where each chapter heading (text >= 17 pt) appears, in order."""
@@ -78,7 +78,7 @@ def checks(doc, htm, base, forbid, pages):
         boxes = [r for r in boxes if 50 < r.y0 < h - 45]
         if not boxes: bad.append(f"page {i+1}: empty"); continue
         fill = (max(r.y1 for r in boxes) - 60) / (h - 115)
-        if fill < .35 and i not in ends and i != last: bad.append(f"page {i+1}: only {fill:.0%} filled")
+        if (fill < .35 and i not in ends and i != last) or fill < .15: bad.append(f"page {i+1}: only {fill:.0%} filled")
         for b in pg.get_text("dict")["blocks"]:
             for l in b.get("lines", []):
                 if l["spans"] and l["spans"][0]["size"] >= 11.5 and l["bbox"][1] > h * .85 and b["bbox"][3] > h - 70 - 0:
