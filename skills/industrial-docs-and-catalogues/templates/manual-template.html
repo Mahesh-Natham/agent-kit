@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{PRODUCT}} — User Manual</title>
+<link rel="stylesheet" href="manual.css">
+</head><body>
+
+<section class="cover">
+  <div class="bar"></div>
+  <img class="logo" src="img/silov_logo.png" alt="Silov Solutions">
+  <div class="kicker">User Manual</div>
+  <h1>{{PRODUCT}}</h1>
+  <div class="sub">{{ONE-LINE WHAT IT IS}}</div>
+  <div class="hero"><img src="img/{{HERO}}.png" alt=""></div>
+  <div class="company">Silov Solutions Pvt. Ltd. · TBIU, 2nd Floor, Synergy Building, IIT Delhi, Hauz Khas, New Delhi 110016, India<br>silovsolutions.com · +91-85273-32502 · silov.solutions@gmail.com</div>
+</section>
+
+<!-- build_pdf.py fills .pg from the chapter headings; keep one li per h1.chapter, same order -->
+<section class="toc"><h1 style="color:var(--brand);font-size:20pt">Contents</h1><ol id="toc"></ol></section>
+
+<h1 class="chapter" id="c1"><span class="no">1</span>Safety</h1>
+<div class="callout danger"><b class="sig">Danger</b>{{hazard}} — {{consequence}}. {{how to avoid}}.</div>
+
+<h1 class="chapter" id="c2"><span class="no">2</span>The window at a glance</h1>
+<figure><img src="img/{{page}}-annotated.png" alt=""><figcaption><b>Figure 2-1</b> {{caption}}</figcaption></figure>
+<table class="key"><thead><tr><th>No.</th><th>Item</th><th>What it does</th></tr></thead><tbody>
+<tr><td><span class="n">1</span></td><td>{{item}}</td><td>{{what}}</td></tr>
+</tbody></table>
+
+<h1 class="chapter" id="c3"><span class="no">3</span>{{Task-led title}}</h1>
+<ol class="steps"><li>{{Action}}.<span class="result">{{What you see}}.</span></li></ol>
+<div class="side"><figure class="crop"><img src="img/{{crop}}.png" alt=""><figcaption><b>Figure 3-1</b> {{caption}}</figcaption></figure><div><p>{{text}}</p></div></div>
+
+<section class="backcover"><img src="img/silov_logo.png" alt=""><br>Silov Solutions Pvt. Ltd.<br>silovsolutions.com · +91-85273-32502 · silov.solutions@gmail.com</section>
+</body></html>
