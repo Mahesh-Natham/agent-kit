@@ -9,6 +9,7 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
 - **Skills** (`skills/`)
   - `phd-copilot`: PhD assistant with deadlines, meetings, papers and the tech radar.
   - `self-evolve`: evidence-gated learning loop for coding projects.
+  - `auto-effort`: switches the session's effort to low for basic edits and back to high for planning or hard bugs (on by a rule in the global CLAUDE.md).
   - `silov-web-and-ui`: Silov web consoles, ECharts telemetry, SpecFrame studios, PySide6 light GUIs (`.exe`), and interactive explorers.
   - `embedded-hardware-and-iot`: Offline-first ESP32 WebSocket/UDP bridges, LabVIEW config-driven hardware, STM32 Live Expressions, and Simulink/Simscape twins.
   - `industrial-docs-and-catalogues`: Silov/OEM manuals, catalogues/brochures, Master Excel workbooks, operating manuals, and deep-tech blueprints.
