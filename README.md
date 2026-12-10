@@ -9,6 +9,13 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
 - **Skills** (`skills/`)
   - `phd-copilot`: PhD assistant with deadlines, meetings, papers and the tech radar.
   - `self-evolve`: evidence-gated learning loop for coding projects.
+  - `silov-web-and-ui`: Silov web consoles, ECharts telemetry, SpecFrame studios, PySide6 light GUIs (`.exe`), and interactive explorers.
+  - `embedded-hardware-and-iot`: Offline-first ESP32 WebSocket/UDP bridges, LabVIEW config-driven hardware, STM32 Live Expressions, and Simulink/Simscape twins.
+  - `industrial-docs-and-catalogues`: Silov/OEM manuals, catalogues/brochures, Master Excel workbooks, operating manuals, and deep-tech blueprints.
+  - `second-brain-and-workspace-ops`: `Silov_Brain` multi-workspace sync/graph UI, `agent-kit` sync, and Notion time-blocked checklists.
+  - `cad-and-patent-drawings`: SolidWorks COM/MCP rendering, Z-up alignment, watermark-free B&W HLR patent art, and 3-tier Form 2 drawing packages.
+  - `academic-papers-and-submissions`: IEEE journal-first manuscripts, course projects, and in-place formatted `.docx` submissions.
+  - `expressive-audio-and-storytelling`: Free local multi-character audio drama and expressive storytelling TTS pipelines.
 - **Routines** (`routines/`), all run in the cloud:
   - daily deadline scan to calendar reminders, 09:00 IST;
   - Sunday weekly review email, 09:00 IST;
