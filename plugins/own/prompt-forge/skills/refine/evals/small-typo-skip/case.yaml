@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: small-typo-skip
+expected_outcome: |
+  Recognised as small: no helper is spawned, the task is just done.

@@ -6,10 +6,15 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
 
 ## Contents
 
+- **prompt-forge plugin** (`plugins/own/prompt-forge/`): `refine` (turns a vague ask into a clear build prompt with a cheaper helper model), `mine-skills` (finds repeated work in past chats and proposes skills), the `prompt-refiner` helper agent, and the `refine-avatar` mod (a row above the prompt while the helper works). Install: `claude plugin marketplace add <path>/plugins/own/prompt-forge`, then `claude plugin install refine-avatar@prompt-forge-local --scope user`; copy `skills/*` to `~/.claude/skills/` and `agents/*` to `~/.claude/agents/`.
 - **Skills** (`skills/`)
   - `phd-copilot`: PhD assistant with deadlines, meetings, papers and the tech radar.
   - `self-evolve`: evidence-gated learning loop for coding projects.
   - `auto-effort`: switches the session's effort to low for basic edits and back to high for planning or hard bugs (on by a rule in the global CLAUDE.md).
+  - `labview-com-test`: tests and debugs LabVIEW VIs from Python over COM, without screenshots.
+  - `labview-step-coach`: coaches a hands-on LabVIEW VI build step by step, checking each saved step over COM.
+  - `legacy-app-rebuild`: plans an industrial rebuild of an old instrument-control app (especially LabVIEW).
+  - `silov-product-datasheet`: customer-ready Silov product datasheets with the real logo and company details.
   - `silov-web-and-ui`: Silov web consoles, ECharts telemetry, SpecFrame studios, PySide6 light GUIs (`.exe`), and interactive explorers.
   - `embedded-hardware-and-iot`: Offline-first ESP32 WebSocket/UDP bridges, LabVIEW config-driven hardware, STM32 Live Expressions, and Simulink/Simscape twins.
   - `industrial-docs-and-catalogues`: Silov/OEM manuals, catalogues/brochures, Master Excel workbooks, operating manuals, and deep-tech blueprints.

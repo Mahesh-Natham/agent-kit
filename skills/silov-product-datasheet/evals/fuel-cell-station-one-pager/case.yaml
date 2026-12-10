@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fuel-cell-station-one-pager
+expected_outcome: |
+  A compact industrial spec sheet (HTML + PDF, ideally 1-2 pages since it is a one-pager) with Silov branding, generic names for the bought-in instruments, no prototype/rev/planned wording, and EIS either left out or clearly marked as an option rather than a shipping feature.
+context:
+  scaffold_script: place-files.sh

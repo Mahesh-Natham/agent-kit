@@ -1,0 +1,189 @@
+<!doctype html><meta charset=utf-8><title>Forge avatar</title><body style="font:14px system-ui;background:#f6f8fb;padding:24px"><div style="display:flex;align-items:center;gap:12px;margin:14px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" width="108" height="68">
+<style>
+  .bot { animation: bob 1.6s ease-in-out infinite; transform-origin: 40px 60px }
+  .ant { animation: glow 1.2s ease-in-out infinite }
+  .eye { animation: blink 3.4s infinite; transform-box: fill-box; transform-origin: center }
+  .pupils { animation: none }
+  .b1 { animation: pop 1.5s infinite } .b2 { animation: pop 1.5s .25s infinite } .b3 { animation: pop 1.5s .5s infinite }
+  .lens { animation: sweep 1.4s ease-in-out infinite }
+  .page { animation: tilt 2s ease-in-out infinite; transform-origin: 72px 60px }
+  .l1 { animation: hl 1.8s infinite } .l2 { animation: hl 1.8s .6s infinite } .l3 { animation: hl 1.8s 1.2s infinite }
+  .ink { stroke-dasharray: 46; animation: write 2.4s linear infinite }
+  .pen { animation: pen 2.4s linear infinite }
+  .spark { animation: twinkle 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
+  @keyframes bob { 50% { transform: translateY(-2.5px) } }
+  @keyframes glow { 50% { fill: #059669; opacity: .5 } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+  @keyframes scan { 0%, 100% { transform: translateX(-2px) } 50% { transform: translateX(2px) } }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(3px) } 40%, 70% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes sweep { 0%, 100% { transform: translate(70px, 44px) rotate(-10deg) } 50% { transform: translate(94px, 34px) rotate(10deg) } }
+  @keyframes tilt { 50% { transform: rotate(-4deg) } }
+  @keyframes hl { 0%, 30% { fill: #0284c7 } 40%, 100% { fill: #94a3b8 } }
+  @keyframes write { from { stroke-dashoffset: 46 } 70%, to { stroke-dashoffset: 0 } }
+  @keyframes pen { 0% { transform: translate(64px, 42px) } 23% { transform: translate(78px, 42px) } 24% { transform: translate(64px, 47px) } 46% { transform: translate(76px, 47px) } 47% { transform: translate(64px, 52px) } 70%, 100% { transform: translate(78px, 52px) } }
+  @keyframes twinkle { 50% { transform: scale(.4) rotate(45deg); opacity: .4 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<g class="bot">
+  <line x1="40" y1="10" x2="40" y2="4" stroke="#0f2942" stroke-width="2"/>
+  <circle class="ant" cx="40" cy="3.5" r="3" fill="#d97706"/>
+  <rect x="20" y="10" width="40" height="30" rx="9" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <rect x="25" y="15" width="30" height="19" rx="6" fill="#e8f1fb"/>
+  <g class="pupils">
+    <ellipse class="eye" cx="33" cy="22" rx="3" ry="3.5" fill="#0f2942"/>
+         <ellipse class="eye" cx="47" cy="22" rx="3" ry="3.5" fill="#0f2942"/>
+  </g>
+  <path d="M35 30 q5 3 10 0" stroke="#059669" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="41" width="28" height="19" rx="6" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <circle cx="40" cy="50" r="3.5" fill="#059669" class="ant"/>
+  <rect x="17" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+  <rect x="55" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+</g>
+
+    <g class="bubbles">
+      <circle class="b1" cx="78" cy="18" r="2.5" fill="#0284c7"/>
+      <circle class="b2" cx="86" cy="11" r="3.5" fill="#0284c7"/>
+      <circle class="b3" cx="97" cy="6" r="5" fill="#0284c7"/>
+    </g>
+</svg><div><b>Forge · refining</b><br>Haiku · thinking it through<br><span style="color:#888">14s</span></div></div><div style="display:flex;align-items:center;gap:12px;margin:14px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" width="108" height="68">
+<style>
+  .bot { animation: bob 1.6s ease-in-out infinite; transform-origin: 40px 60px }
+  .ant { animation: glow 1.2s ease-in-out infinite }
+  .eye { animation: blink 3.4s infinite; transform-box: fill-box; transform-origin: center }
+  .pupils { animation: scan 1.4s ease-in-out infinite }
+  .b1 { animation: pop 1.5s infinite } .b2 { animation: pop 1.5s .25s infinite } .b3 { animation: pop 1.5s .5s infinite }
+  .lens { animation: sweep 1.4s ease-in-out infinite }
+  .page { animation: tilt 2s ease-in-out infinite; transform-origin: 72px 60px }
+  .l1 { animation: hl 1.8s infinite } .l2 { animation: hl 1.8s .6s infinite } .l3 { animation: hl 1.8s 1.2s infinite }
+  .ink { stroke-dasharray: 46; animation: write 2.4s linear infinite }
+  .pen { animation: pen 2.4s linear infinite }
+  .spark { animation: twinkle 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
+  @keyframes bob { 50% { transform: translateY(-2.5px) } }
+  @keyframes glow { 50% { fill: #059669; opacity: .5 } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+  @keyframes scan { 0%, 100% { transform: translateX(-2px) } 50% { transform: translateX(2px) } }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(3px) } 40%, 70% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes sweep { 0%, 100% { transform: translate(70px, 44px) rotate(-10deg) } 50% { transform: translate(94px, 34px) rotate(10deg) } }
+  @keyframes tilt { 50% { transform: rotate(-4deg) } }
+  @keyframes hl { 0%, 30% { fill: #0284c7 } 40%, 100% { fill: #94a3b8 } }
+  @keyframes write { from { stroke-dashoffset: 46 } 70%, to { stroke-dashoffset: 0 } }
+  @keyframes pen { 0% { transform: translate(64px, 42px) } 23% { transform: translate(78px, 42px) } 24% { transform: translate(64px, 47px) } 46% { transform: translate(76px, 47px) } 47% { transform: translate(64px, 52px) } 70%, 100% { transform: translate(78px, 52px) } }
+  @keyframes twinkle { 50% { transform: scale(.4) rotate(45deg); opacity: .4 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<g class="bot">
+  <line x1="40" y1="10" x2="40" y2="4" stroke="#0f2942" stroke-width="2"/>
+  <circle class="ant" cx="40" cy="3.5" r="3" fill="#d97706"/>
+  <rect x="20" y="10" width="40" height="30" rx="9" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <rect x="25" y="15" width="30" height="19" rx="6" fill="#e8f1fb"/>
+  <g class="pupils">
+    <ellipse class="eye" cx="33" cy="24" rx="3" ry="3.5" fill="#0f2942"/>
+         <ellipse class="eye" cx="47" cy="24" rx="3" ry="3.5" fill="#0f2942"/>
+  </g>
+  <path d="M35 30 q5 3 10 0" stroke="#059669" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="41" width="28" height="19" rx="6" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <circle cx="40" cy="50" r="3.5" fill="#059669" class="ant"/>
+  <rect x="17" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+  <rect x="55" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+</g>
+
+    <g class="lens">
+      <circle cx="0" cy="0" r="7" fill="#e8f1fb" fill-opacity=".35" stroke="#d97706" stroke-width="2.5"/>
+      <line x1="5" y1="5" x2="11" y2="11" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    </g>
+</svg><div><b>Forge · refining</b><br>Sonnet · searching the web · 2 searches<br><span style="color:#888">14s</span></div></div><div style="display:flex;align-items:center;gap:12px;margin:14px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" width="108" height="68">
+<style>
+  .bot { animation: bob 1.6s ease-in-out infinite; transform-origin: 40px 60px }
+  .ant { animation: glow 1.2s ease-in-out infinite }
+  .eye { animation: blink 3.4s infinite; transform-box: fill-box; transform-origin: center }
+  .pupils { animation: none }
+  .b1 { animation: pop 1.5s infinite } .b2 { animation: pop 1.5s .25s infinite } .b3 { animation: pop 1.5s .5s infinite }
+  .lens { animation: sweep 1.4s ease-in-out infinite }
+  .page { animation: tilt 2s ease-in-out infinite; transform-origin: 72px 60px }
+  .l1 { animation: hl 1.8s infinite } .l2 { animation: hl 1.8s .6s infinite } .l3 { animation: hl 1.8s 1.2s infinite }
+  .ink { stroke-dasharray: 46; animation: write 2.4s linear infinite }
+  .pen { animation: pen 2.4s linear infinite }
+  .spark { animation: twinkle 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
+  @keyframes bob { 50% { transform: translateY(-2.5px) } }
+  @keyframes glow { 50% { fill: #059669; opacity: .5 } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+  @keyframes scan { 0%, 100% { transform: translateX(-2px) } 50% { transform: translateX(2px) } }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(3px) } 40%, 70% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes sweep { 0%, 100% { transform: translate(70px, 44px) rotate(-10deg) } 50% { transform: translate(94px, 34px) rotate(10deg) } }
+  @keyframes tilt { 50% { transform: rotate(-4deg) } }
+  @keyframes hl { 0%, 30% { fill: #0284c7 } 40%, 100% { fill: #94a3b8 } }
+  @keyframes write { from { stroke-dashoffset: 46 } 70%, to { stroke-dashoffset: 0 } }
+  @keyframes pen { 0% { transform: translate(64px, 42px) } 23% { transform: translate(78px, 42px) } 24% { transform: translate(64px, 47px) } 46% { transform: translate(76px, 47px) } 47% { transform: translate(64px, 52px) } 70%, 100% { transform: translate(78px, 52px) } }
+  @keyframes twinkle { 50% { transform: scale(.4) rotate(45deg); opacity: .4 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<g class="bot">
+  <line x1="40" y1="10" x2="40" y2="4" stroke="#0f2942" stroke-width="2"/>
+  <circle class="ant" cx="40" cy="3.5" r="3" fill="#d97706"/>
+  <rect x="20" y="10" width="40" height="30" rx="9" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <rect x="25" y="15" width="30" height="19" rx="6" fill="#e8f1fb"/>
+  <g class="pupils">
+    <ellipse class="eye" cx="33" cy="26" rx="3" ry="3.5" fill="#0f2942"/>
+         <ellipse class="eye" cx="47" cy="26" rx="3" ry="3.5" fill="#0f2942"/>
+  </g>
+  <path d="M35 30 q5 3 10 0" stroke="#059669" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="41" width="28" height="19" rx="6" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <circle cx="40" cy="50" r="3.5" fill="#059669" class="ant"/>
+  <rect x="17" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+  <rect x="55" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+</g>
+
+    <g class="page">
+      <rect x="62" y="36" width="20" height="24" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+      <rect class="l1" x="65" y="41" width="14" height="2" fill="#94a3b8"/>
+      <rect class="l2" x="65" y="46" width="12" height="2" fill="#94a3b8"/>
+      <rect class="l3" x="65" y="51" width="14" height="2" fill="#94a3b8"/>
+    </g>
+</svg><div><b>Forge · refining</b><br>Sonnet · reading a page · 2 searches<br><span style="color:#888">14s</span></div></div><div style="display:flex;align-items:center;gap:12px;margin:14px 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 68" width="108" height="68">
+<style>
+  .bot { animation: bob 1.6s ease-in-out infinite; transform-origin: 40px 60px }
+  .ant { animation: glow 1.2s ease-in-out infinite }
+  .eye { animation: blink 3.4s infinite; transform-box: fill-box; transform-origin: center }
+  .pupils { animation: none }
+  .b1 { animation: pop 1.5s infinite } .b2 { animation: pop 1.5s .25s infinite } .b3 { animation: pop 1.5s .5s infinite }
+  .lens { animation: sweep 1.4s ease-in-out infinite }
+  .page { animation: tilt 2s ease-in-out infinite; transform-origin: 72px 60px }
+  .l1 { animation: hl 1.8s infinite } .l2 { animation: hl 1.8s .6s infinite } .l3 { animation: hl 1.8s 1.2s infinite }
+  .ink { stroke-dasharray: 46; animation: write 2.4s linear infinite }
+  .pen { animation: pen 2.4s linear infinite }
+  .spark { animation: twinkle 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center }
+  @keyframes bob { 50% { transform: translateY(-2.5px) } }
+  @keyframes glow { 50% { fill: #059669; opacity: .5 } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
+  @keyframes scan { 0%, 100% { transform: translateX(-2px) } 50% { transform: translateX(2px) } }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(3px) } 40%, 70% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes sweep { 0%, 100% { transform: translate(70px, 44px) rotate(-10deg) } 50% { transform: translate(94px, 34px) rotate(10deg) } }
+  @keyframes tilt { 50% { transform: rotate(-4deg) } }
+  @keyframes hl { 0%, 30% { fill: #0284c7 } 40%, 100% { fill: #94a3b8 } }
+  @keyframes write { from { stroke-dashoffset: 46 } 70%, to { stroke-dashoffset: 0 } }
+  @keyframes pen { 0% { transform: translate(64px, 42px) } 23% { transform: translate(78px, 42px) } 24% { transform: translate(64px, 47px) } 46% { transform: translate(76px, 47px) } 47% { transform: translate(64px, 52px) } 70%, 100% { transform: translate(78px, 52px) } }
+  @keyframes twinkle { 50% { transform: scale(.4) rotate(45deg); opacity: .4 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<g class="bot">
+  <line x1="40" y1="10" x2="40" y2="4" stroke="#0f2942" stroke-width="2"/>
+  <circle class="ant" cx="40" cy="3.5" r="3" fill="#d97706"/>
+  <rect x="20" y="10" width="40" height="30" rx="9" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <rect x="25" y="15" width="30" height="19" rx="6" fill="#e8f1fb"/>
+  <g class="pupils">
+    <path d="M30 26 q3 -4 6 0 M44 26 q3 -4 6 0" stroke="#0f2942" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M35 30 q5 3 10 0" stroke="#059669" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="26" y="41" width="28" height="19" rx="6" fill="#1e3a5f" stroke="#0f2942" stroke-width="1.5"/>
+  <circle cx="40" cy="50" r="3.5" fill="#059669" class="ant"/>
+  <rect x="17" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+  <rect x="55" y="44" width="8" height="5" rx="2.5" fill="#1e3a5f"/>
+</g>
+
+    <g>
+      <rect x="60" y="36" width="22" height="24" rx="2" fill="#ffffff" stroke="#94a3b8"/>
+      <path class="ink" d="M64 42 H78 M64 47 H76 M64 52 H78" stroke="#059669" stroke-width="2" fill="none"/>
+      <g class="pen"><rect x="-1.5" y="-10" width="3" height="10" rx="1" fill="#d97706" transform="rotate(30)"/></g>
+      <path class="spark" d="M92 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#d97706"/>
+    </g>
+</svg><div><b>Forge · refining</b><br>Sonnet · finalizing the prompt<br><span style="color:#888">14s</span></div></div></body>

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: guide-reset-energy-button
+expected_outcome: |
+  A coaching reply that checks the VI's save/broken state first, then gives only the first step (or a few basic ones) with plain names for wires and exact locations, ending with Ctrl+S and 'say next'.

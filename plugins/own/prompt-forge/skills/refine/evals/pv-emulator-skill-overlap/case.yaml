@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pv-emulator-skill-overlap
+expected_outcome: |
+  Helper picks skills per part from overlapping candidates: silov-product-datasheet for the datasheet and a web skill for the landing page, without inventing skill names.

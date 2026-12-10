@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gym-app-vague-large
+expected_outcome: |
+  Routed as large to a Sonnet helper with web research; asks at most 5 plan-changing questions (test answers: members and trainers, Android and iOS, low budget, no payments in first version); final prompt has goal, scope with first version vs later, current tech choices with reasons, health-data privacy, build order and done-when checks.

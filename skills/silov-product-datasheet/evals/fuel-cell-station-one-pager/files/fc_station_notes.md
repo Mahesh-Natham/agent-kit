@@ -1,0 +1,11 @@
+Fuel cell test station (prototype build at lab, rev B)
+- For PEM fuel cell stacks 100 W to 3 kW
+- Electronic load: Chroma 63204 (we may switch to ITECH IT8900) - 0-150 V, 0-200 A, 3 kW, CC/CV/CP/CR
+- H2 supply: Bronkhorst EL-FLOW mass flow controller 0-50 SLPM, air MFC 0-200 SLPM
+- Humidifier: bubbler, dew point 30-80 C; stack temperature control 20-90 C via heater + fan
+- Sensors: cell voltage monitor 24 channels (ADS1115 based board, our own), stack V/I, H2 inlet pressure 0-3 bar(g), temps (PT100 x6)
+- Tests: polarisation curve, EIS (planned, not yet), durability cycling, start-stop
+- Safety: H2 leak detector with auto shut-off valve, N2 purge, e-stop, over-temperature trip
+- Software: LabVIEW on Windows, data at 10 Hz to CSV and TDMS
+- Comms: Modbus TCP to PLC (Siemens S7-1200), registers not finalised
+- Our model code: SM-FCTS-3K

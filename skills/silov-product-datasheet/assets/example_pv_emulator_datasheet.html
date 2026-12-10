@@ -1,0 +1,361 @@
+<title>Silov PV Emulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: industrial datasheet — dark title band, numbered spec sections in a two-column grid that stacks on phones */
+:root{
+  --paper:#ffffff; --ground:#e9edf2; --ink:#121b26; --muted:#58667a; --rule:#d3dae3; --band:#f3f5f8;
+  --head:#16212e; --head-ink:#f2f5f9; --head-muted:#9fb0c4;
+  --accent:#1f5fbf; --accent-soft:#e5edf9; --pv:#d07a22; --flag:#e0a100;
+  --plate:#ffffff; --wm-op:0.85;
+  --f-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141a22; --ground:#0c1016; --ink:#e3e8ee; --muted:#97a3b3; --rule:#2a3340; --band:#1a222d;
+  --head:#0f151d; --head-ink:#eef2f6; --head-muted:#8d9cb0;
+  --accent:#6ea2f0; --accent-soft:#1b2a42; --pv:#ee9f55; --flag:#e8b33a; --wm-op:0.06; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141a22; --ground:#0c1016; --ink:#e3e8ee; --muted:#97a3b3; --rule:#2a3340; --band:#1a222d;
+  --head:#0f151d; --head-ink:#eef2f6; --head-muted:#8d9cb0;
+  --accent:#6ea2f0; --accent-soft:#1b2a42; --pv:#ee9f55; --flag:#e8b33a; --wm-op:0.06; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--f-sans);font-size:14px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.sheet{max-width:1000px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("assets/silov_watermark.png") center 420px / min(860px,95%) auto repeat-y;opacity:var(--wm-op)}
+.sheet>*{position:relative}
+.logostrip{background:var(--plate);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--rule)}
+.logostrip img{height:44px;width:auto;max-width:100%;display:block}
+.contact{font:12px/1.6 var(--f-mono);color:#4a5566;text-align:right}
+.contact b{color:#1f5fbf;font-weight:500}
+.regs td.sym,.regs th.sym{white-space:nowrap}
+.addr{font-size:11px;line-height:1.6}
+@page{size:A4;margin:8mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{zoom:.76}
+  body{background:#fff;padding:0}
+  .sheet{border:none;max-width:none;width:960px}
+  .grid2{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpis,figure,tr,.diagram,footer{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  section{margin-top:18px}
+  .pb{break-before:page;padding-top:8px}
+}
+.titleband{background:var(--head);color:var(--head-ink);padding:22px clamp(16px,4vw,40px) 20px;border-bottom:4px solid var(--flag);
+  display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:flex-end}
+.brand{font:600 12px/1 var(--f-cond);letter-spacing:.18em;text-transform:uppercase;color:var(--head-muted)}
+h1{font-family:var(--f-cond);font-weight:700;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:10px 0 6px;letter-spacing:.01em;text-wrap:balance}
+.sub{color:var(--head-muted);margin:0;max-width:62ch}
+.docbox{font:12px/1.7 var(--f-mono);color:var(--head-muted);text-align:right}
+.docbox b{color:var(--head-ink);font-weight:500}
+.inner{padding:8px clamp(16px,4vw,40px) 28px}
+section{margin-top:26px}
+h2{display:flex;gap:10px;align-items:baseline;font-family:var(--f-cond);font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0 0 10px;padding:6px 0;border-bottom:2px solid var(--ink)}
+h2 .no{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:0}
+h3{font-size:13px;margin:16px 0 6px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:22px 36px}
+.grid2>*{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.kpi{background:var(--band);padding:12px 14px}
+.kpi .v{font:600 22px/1.1 var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+ul.feat{margin:0;padding-left:18px} ul.feat li{margin:3px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{font:600 11px/1.3 var(--f-cond);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--band);border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.sym{font-family:var(--f-mono);white-space:nowrap}
+td.c{color:var(--muted);font-size:12px}
+td.k{color:var(--muted);width:42%}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+sup.r{color:var(--accent);font:500 10px var(--f-mono)}
+figure{margin:0}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.chart{width:100%;height:auto;display:block;border:1px solid var(--rule);background:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.diagram{width:100%;height:auto;display:block}
+.code{font-family:var(--f-mono);font-weight:500}
+code{font-family:var(--f-mono);font-size:12px;background:var(--band);padding:0 4px}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:10px;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+</style>
+
+<div class="sheet">
+<div class="logostrip">
+  <img src="assets/silov_logo.png" alt="Silov Solutions, incubated at Indian Institute of Technology, Delhi">
+  <div class="contact"><b>silovsolutions.com</b><br>+91-85273-32502 · silov.solutions@gmail.com</div>
+</div>
+<header class="titleband">
+  <div>
+    <div class="brand">Product datasheet</div>
+    <h1>PV Array Emulator</h1>
+    <p class="sub">Programmable DC source that reproduces the current-voltage behaviour of a photovoltaic array under any irradiance, temperature and partial shading, for testing MPPT chargers and inverters.</p>
+  </div>
+  <div class="docbox">Doc <b>DS-PVE-01</b><br>Issue <b>Nov 2026</b><br>Models <b>SM-SPV001-5020 · SM-SPV002-10020</b></div>
+</header>
+
+<div class="inner">
+<div class="kpis">
+  <div class="kpi"><div class="v">1 / 2<small>kW</small></div><div class="l">Standard output ratings</div></div>
+  <div class="kpi"><div class="v">100<small>V</small> · 20<small>A</small></div><div class="l">Maximum output, SM-SPV002-10020</div></div>
+  <div class="kpi"><div class="v">512<small>pts</small></div><div class="l">I-V curve resolution</div></div>
+  <div class="kpi"><div class="v">Custom</div><div class="l">Higher ratings to requirement</div></div>
+</div>
+
+<section class="grid2">
+  <div>
+    <h2><span class="no">01</span>Features</h2>
+    <ul class="feat">
+      <li>Single-diode PV model with series and shunt resistance, solved point by point for an accurate knee and open-circuit region</li>
+      <li>Irradiance and cell-temperature dependence from module datasheet coefficients</li>
+      <li>Any module rating; arrays of N<sub>S</sub> modules per string × N<sub>P</sub> parallel strings</li>
+      <li>Partial shading per module with bypass diodes, reproducing multiple maximum power points</li>
+      <li>Load-line control: the output follows the curve point drawn by the device under test</li>
+      <li>Test profiles from CSV: static, step, ramp (EN 50530 style), shading and real-day irradiance</li>
+      <li>Live results: V<sub>oc</sub>, I<sub>sc</sub>, V<sub>mp</sub>, I<sub>mp</sub>, P<sub>mp</sub>, fill factor, efficiency and MPPT efficiency</li>
+      <li>Data logging to CSV for every test run</li>
+    </ul>
+  </div>
+  <div>
+    <h2><span class="no">02</span>Applications</h2>
+    <ul class="feat">
+      <li>MPPT efficiency testing of solar charge controllers and inverters</li>
+      <li>Repeatable shading and cloud-transient tests without outdoor panels</li>
+      <li>Product validation and end-of-line testing</li>
+      <li>Training and laboratory teaching</li>
+    </ul>
+    <h3>Functional block diagram</h3>
+    <svg class="diagram" viewBox="0 0 460 200" role="img" aria-label="AC mains feeds an SMPS, whose DC output is controlled by a programmable DC power stage that supplies the device under test; a PC with the control software sets the stage over Modbus RTU">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="6" y="104" width="70" height="56" fill="var(--band)" stroke="var(--rule)"/>
+      <text x="41" y="128" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">AC input</text>
+      <text x="41" y="144" font-size="10" text-anchor="middle" fill="var(--muted)">mains</text>
+      <line x1="76" y1="132" x2="104" y2="132" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="108" y="104" width="86" height="56" fill="var(--band)" stroke="var(--ink)"/>
+      <text x="151" y="128" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">SMPS</text>
+      <text x="151" y="144" font-size="10" text-anchor="middle" fill="var(--muted)">AC → DC bus</text>
+      <line x1="194" y1="132" x2="222" y2="132" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+      <rect x="226" y="96" width="110" height="72" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="281" y="122" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">DC power stage</text>
+      <text x="281" y="138" font-size="10" text-anchor="middle" fill="var(--muted)">programmable</text>
+      <text x="281" y="152" font-size="10" text-anchor="middle" fill="var(--muted)">CV / CC</text>
+      <line x1="336" y1="132" x2="372" y2="132" stroke="var(--pv)" stroke-width="2.2" marker-end="url(#ar)"/>
+      <text x="354" y="124" font-size="9" text-anchor="middle" fill="var(--muted)">PV out</text>
+      <rect x="376" y="104" width="78" height="56" fill="var(--band)" stroke="var(--rule)"/>
+      <text x="415" y="128" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">DUT</text>
+      <text x="415" y="144" font-size="10" text-anchor="middle" fill="var(--muted)">MPPT device</text>
+      <rect x="196" y="8" width="170" height="46" fill="var(--paper)" stroke="var(--rule)"/>
+      <text x="281" y="28" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">PC control software</text>
+      <text x="281" y="44" font-size="10" text-anchor="middle" fill="var(--muted)">PV model · profiles · logging</text>
+      <line x1="281" y1="54" x2="281" y2="92" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)" marker-start="url(#ar)"/>
+      <text x="288" y="78" font-size="9" fill="var(--muted)">USB · Modbus RTU</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>Models and ratings</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Model</th><th class="n">Rated power</th><th class="n">Output voltage</th><th class="n">Output current</th><th>Internal SMPS</th><th class="n">Max array V<sub>oc</sub></th><th class="n">Max array I<sub>sc</sub></th></tr></thead>
+    <tbody>
+      <tr><td class="code">SM-SPV001-5020</td><td class="n">1000 W</td><td class="n">0–50 V</td><td class="n">0–20 A</td><td>1 kW</td><td class="n">49.0 V</td><td class="n">19.6 A</td></tr>
+      <tr><td class="code">SM-SPV002-10020</td><td class="n">2000 W</td><td class="n">0–100 V</td><td class="n">0–20 A</td><td>2 kW</td><td class="n">98.0 V</td><td class="n">19.6 A</td></tr>
+      <tr><td class="code">SM-SPV000-CUSTOM</td><td class="n">On request</td><td class="n">To requirement</td><td class="n">To requirement</td><td>Sized to rating</td><td class="n">–</td><td class="n">–</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Max array V<sub>oc</sub> and I<sub>sc</sub> are the output limits less a 2 % margin. The software checks every array configuration against them before the output can be switched on.</p>
+</section>
+
+<section>
+  <h2><span class="no">04</span>Electrical characteristics</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Parameter</th><th>Symbol</th><th class="n">Min</th><th class="n">Typ</th><th class="n">Max</th><th>Unit</th><th>Conditions</th></tr></thead>
+    <tbody>
+      <tr><td>Input</td><td class="sym">–</td><td class="n" colspan="3" style="text-align:center">AC mains, single phase</td><td>–</td><td class="c">Converted to DC by the internal SMPS</td></tr>
+      <tr><td>Output voltage setting resolution</td><td class="sym">ΔV<sub>set</sub></td><td class="n">–</td><td class="n">10</td><td class="n">–</td><td>mV</td><td class="c">All models</td></tr>
+      <tr><td>Output current setting resolution</td><td class="sym">ΔI<sub>set</sub></td><td class="n">–</td><td class="n">10</td><td class="n">–</td><td>mA</td><td class="c">All models</td></tr>
+      <tr><td>Operating-point update rate</td><td class="sym">f<sub>upd</sub></td><td class="n">–</td><td class="n">1</td><td class="n">–</td><td>Hz</td><td class="c">Read and write of the power stage per cycle</td></tr>
+      <tr><td>Suitable MPPT tracking step</td><td class="sym">t<sub>MPPT</sub></td><td class="n">1</td><td class="n">–</td><td class="n">–</td><td>s</td><td class="c">Faster trackers see a smoothed curve</td></tr>
+      <tr><td>Irradiance range</td><td class="sym">G</td><td class="n">0</td><td class="n">1000</td><td class="n">1500</td><td>W/m²</td><td class="c">STC = 1000 W/m²</td></tr>
+      <tr><td>Cell temperature range</td><td class="sym">T</td><td class="n">−20</td><td class="n">25</td><td class="n">85</td><td>°C</td><td class="c">STC = 25 °C</td></tr>
+      <tr><td>Curve calculation time, 2 × 2 array</td><td class="sym">t<sub>calc</sub></td><td class="n">–</td><td class="n">31</td><td class="n">73</td><td>ms</td><td class="c">512 points</td></tr>
+      <tr><td>Curve calculation time, 4 × 10 array</td><td class="sym">t<sub>calc</sub></td><td class="n">–</td><td class="n">55</td><td class="n">206</td><td>ms</td><td class="c">512 points, with shading</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="no">05</span>Typical characteristics</h2>
+  <div class="grid2">
+    <figure>
+      <svg id="c1" class="chart" viewBox="0 0 440 280" role="img" aria-label="SM-SPV001-5020 example: I-V and P-V curves of a 2 by 2 array at STC"></svg>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>Current</span><span><i style="border-color:var(--pv);border-top-style:dashed"></i>Power</span><span>◆ MPP</span></div>
+      <figcaption>Fig. 1. SM-SPV001-5020. 2 × 2 array of 100 W, 36-cell modules at 1000 W/m², 25 °C: V<sub>oc</sub> 43.2 V, I<sub>sc</sub> 12.2 A, P<sub>mp</sub> 399 W at 35.1 V, FF 0.757.</figcaption>
+    </figure>
+    <figure>
+      <svg id="c2" class="chart" viewBox="0 0 440 280" role="img" aria-label="SM-SPV002-10020 example: I-V and P-V curves of a 4 by 3 array at STC"></svg>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>Current</span><span><i style="border-color:var(--pv);border-top-style:dashed"></i>Power</span><span>◆ MPP</span></div>
+      <figcaption>Fig. 2. SM-SPV002-10020. 4 modules × 3 strings of the same module at STC: V<sub>oc</sub> 86.3 V, I<sub>sc</sub> 18.3 A, P<sub>mp</sub> 1198 W at 70.3 V.</figcaption>
+    </figure>
+    <figure>
+      <svg id="c3" class="chart" viewBox="0 0 440 280" role="img" aria-label="Partial shading creates two power peaks"></svg>
+      <div class="legend"><span><i style="border-color:var(--accent)"></i>Current</span><span><i style="border-color:var(--pv);border-top-style:dashed"></i>Power</span><span>◆ Local MPPs</span></div>
+      <figcaption>Fig. 3. Partial shading. 2 × 2 array with one module per string at 400 W/m². Bypass diodes give two peaks: 194 W at 17.2 V (global) and 171 W at 36.9 V.</figcaption>
+    </figure>
+    <div>
+      <h3 style="margin-top:0">Example module used in the figures</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Parameter</th><th class="n">Value</th><th>Unit</th></tr></thead>
+        <tbody>
+          <tr><td>V<sub>oc,ref</sub> / I<sub>sc,ref</sub></td><td class="n">21.6 / 6.11</td><td>V / A</td></tr>
+          <tr><td>V<sub>mp,ref</sub> / I<sub>mp,ref</sub></td><td class="n">17.6 / 5.68</td><td>V / A</td></tr>
+          <tr><td>Cells in series</td><td class="n">36</td><td>–</td></tr>
+          <tr><td>K<sub>v</sub> / K<sub>i</sub></td><td class="n">−0.36 / +0.06</td><td>%/°C</td></tr>
+          <tr><td>Ideality factor n</td><td class="n">1.3</td><td>–</td></tr>
+          <tr><td>R<sub>s</sub> / R<sub>sh</sub></td><td class="n">0.25 / 300</td><td>Ω</td></tr>
+          <tr><td>Bandgap E<sub>g</sub></td><td class="n">1.12</td><td>eV</td></tr>
+          <tr><td>Module area</td><td class="n">0.67</td><td>m²</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Any module can be entered from its datasheet. Reference conditions are 1000 W/m² and 25 °C.</p>
+    </div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div>
+    <h2><span class="no">06</span>PV model</h2>
+    <div class="tw"><table><tbody>
+      <tr><td class="k">Model</td><td>Single diode with R<sub>s</sub> and R<sub>sh</sub></td></tr>
+      <tr><td class="k">Equation</td><td class="sym" style="white-space:normal">I = I<sub>ph</sub> − I<sub>0</sub>(e<sup>(V+IR<sub>s</sub>)/a</sup> − 1) − (V+IR<sub>s</sub>)/R<sub>sh</sub></td></tr>
+      <tr><td class="k">Solver</td><td>Newton iteration, tolerance 1 µV, max 50 iterations</td></tr>
+      <tr><td class="k">Temperature method</td><td>V<sub>oc</sub> temperature coefficient or bandgap (E<sub>g</sub>)</td></tr>
+      <tr><td class="k">Curve points</td><td>512</td></tr>
+      <tr><td class="k">Array</td><td>N<sub>S</sub> in series × N<sub>P</sub> in parallel, blocking diode per string</td></tr>
+      <tr><td class="k">Shading</td><td>Per string or per module, one bypass diode per module (V<sub>bd</sub> 0.5 V)</td></tr>
+      <tr><td class="k">Outputs</td><td>V<sub>oc</sub>, I<sub>sc</sub>, V<sub>mp</sub>, I<sub>mp</sub>, P<sub>mp</sub>, FF, η and every local MPP</td></tr>
+    </tbody></table></div>
+  </div>
+  <div>
+    <h2><span class="no">07</span>Control</h2>
+    <p style="margin:0 0 8px">Each cycle the controller measures output voltage and current, finds where the load line crosses the PV curve, and sets the power stage to that point: constant voltage right of the MPP, constant current left of it, with hysteresis around the MPP.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Setting</th><th class="n">Default</th></tr></thead>
+      <tbody>
+        <tr><td>Control mode</td><td class="n">Load line</td></tr>
+        <tr><td>Alternative mode</td><td class="n">Current lookup</td></tr>
+        <tr><td>Damping factor α</td><td class="n">0.5</td></tr>
+        <tr><td>MPP hysteresis</td><td class="n">3 %</td></tr>
+        <tr><td>Open / short detection</td><td class="n">0.05 A / 0.10 V</td></tr>
+        <tr><td>Write deadband</td><td class="n">0.02 V / 0.01 A</td></tr>
+        <tr><td>Max step per cycle</td><td class="n">5 V / 2 A</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="grid2 pb">
+  <div>
+    <h2><span class="no">08</span>Protection</h2>
+    <ul class="feat">
+      <li>Output switched off on exit, loss of communication or a power-stage fault (over-voltage, over-current, over-power)</li>
+      <li>Communication fault after 3 consecutive failed transactions</li>
+      <li>Setpoints clamped to the model's output limits before every write</li>
+      <li>Output ON blocked when the configured array exceeds the model's limits</li>
+      <li>Warning when the DC bus voltage is too low for the array V<sub>oc</sub></li>
+    </ul>
+    <h2 style="margin-top:22px"><span class="no">09</span>Communication</h2>
+    <div class="tw"><table><tbody>
+      <tr><td class="k">Host link</td><td>USB, virtual COM port</td></tr>
+      <tr><td class="k">Protocol</td><td>Modbus RTU</td></tr>
+      <tr><td class="k">Serial format</td><td class="sym">9600 baud, 8N1</td></tr>
+      <tr><td class="k">Configuration</td><td>Port, address, limits and loop settings in a settings file</td></tr>
+    </tbody></table></div>
+    <h2 style="margin-top:22px"><span class="no">12</span>Modbus register map</h2>
+    <div class="tw"><table class="regs">
+      <thead><tr><th class="sym">Address</th><th>Register</th><th>Access</th><th class="n">Scale</th></tr></thead>
+      <tbody>
+        <tr><td class="sym">0x0000</td><td>Voltage setpoint</td><td>R/W</td><td class="n">0.01 V</td></tr>
+        <tr><td class="sym">0x0001</td><td>Current setpoint</td><td>R/W</td><td class="n">0.01 A</td></tr>
+        <tr><td class="sym">0x0002</td><td>Output voltage</td><td>R</td><td class="n">0.01 V</td></tr>
+        <tr><td class="sym">0x0003</td><td>Output current</td><td>R</td><td class="n">0.01 A</td></tr>
+        <tr><td class="sym">0x0004</td><td>Output power</td><td>R</td><td class="n">0.01 W</td></tr>
+        <tr><td class="sym">0x0005</td><td>DC bus voltage</td><td>R</td><td class="n">0.01 V</td></tr>
+        <tr><td class="sym">0x0007</td><td>Protection status (0 OK, 1 OVP, 2 OCP, 3 OPP)</td><td>R</td><td class="n">–</td></tr>
+        <tr><td class="sym">0x0008</td><td>Regulation mode (0 CV, 1 CC)</td><td>R</td><td class="n">–</td></tr>
+        <tr><td class="sym">0x0009</td><td>Output enable (0 off, 1 on)</td><td>R/W</td><td class="n">–</td></tr>
+        <tr><td class="sym">0x000B</td><td>Model identifier</td><td>R</td><td class="n">–</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Function codes 0x03 (read holding registers), 0x06 and 0x10 (write). Default slave address 1. The register map may change between hardware and firmware revisions; contact Silov Solutions for the map that matches your unit.</p>
+  </div>
+  <div>
+    <h2><span class="no">10</span>Test profiles</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Profile</th><th>Content</th></tr></thead>
+      <tbody>
+        <tr><td>Static STC</td><td>1000 W/m², 25 °C</td></tr>
+        <tr><td>Static levels</td><td>Steps from 100 to 1000 W/m²</td></tr>
+        <tr><td>Dynamic steps</td><td>1000 → 200 → 1000 W/m² in steps of 100</td></tr>
+        <tr><td>Dynamic ramps</td><td>10→50 % and 30→100 % at several slopes (EN 50530 style)</td></tr>
+        <tr><td>Shading, per string</td><td>Four strings at different irradiance</td></tr>
+        <tr><td>Shading, per module</td><td>One irradiance value per module</td></tr>
+        <tr><td>Time series</td><td>Real-day irradiance in 1 min steps</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Profiles are CSV files (<code>time_s, G, T_C, ramp</code>) and can be edited or added by the user. ramp = 1 interpolates from the previous row; ramp = 0 steps.</p>
+    <h2 style="margin-top:22px"><span class="no">11</span>Results and logging</h2>
+    <ul class="feat">
+      <li>MPPT efficiency η<sub>MPPT</sub> = E<sub>delivered</sub> / E<sub>available</sub>, for the whole test and per step</li>
+      <li>One CSV file per test run with elapsed time, G, T, V<sub>out</sub>, I<sub>out</sub>, P<sub>out</sub>, P<sub>mp</sub>, V<sub>mp</sub>, I<sub>mp</sub>, V<sub>oc</sub>, I<sub>sc</sub> and η<sub>MPPT</sub></li>
+    </ul>
+    <h2 style="margin-top:22px"><span class="no">13</span>System requirements</h2>
+    <div class="tw"><table><tbody>
+      <tr><td class="k">Operating system</td><td>Windows 10 or 11, 64-bit</td></tr>
+      <tr><td class="k">Runtime</td><td>NI LabVIEW 2026 Q1 Run-Time Engine (32-bit)</td></tr>
+      <tr><td class="k">Drivers</td><td>NI-VISA; USB virtual COM port driver for the interface cable</td></tr>
+      <tr><td class="k">User interface</td><td>Python 3.12 (64-bit), included with the installer</td></tr>
+      <tr><td class="k">Processor / memory</td><td>Dual-core 2 GHz or better, 4 GB RAM (8 GB recommended)</td></tr>
+      <tr><td class="k">Disk space</td><td>2 GB free, plus space for test logs</td></tr>
+      <tr><td class="k">Display</td><td>1366 × 768 minimum, 1920 × 1080 recommended</td></tr>
+      <tr><td class="k">Ports</td><td>One free USB port</td></tr>
+    </tbody></table></div>
+    <p class="note">The installer includes the LabVIEW Run-Time Engine and NI-VISA, so no separate LabVIEW licence is needed.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="addr"><b style="color:var(--ink)">Silov Solutions Pvt. Ltd.</b><br>Technology Business Incubation Unit (TBIU), 2nd Floor, Synergy Building,<br>Indian Institute of Technology Delhi, Hauz Khas, New Delhi 110016, India</span>
+  <span class="addr" style="text-align:right">silovsolutions.com · +91-85273-32502 · silov.solutions@gmail.com<br>PV Array Emulator · DS-PVE-01 · Nov 2026<br>Specifications subject to change without notice.</span>
+</footer>
+</div>
+</div>
+
+<script>
+const DATA = {"stc": [[0.0, 12.216], [0.68, 12.214], [1.44, 12.211], [2.11, 12.208], [2.87, 12.205], [3.63, 12.202], [4.31, 12.2], [5.07, 12.197], [5.83, 12.194], [6.51, 12.192], [7.27, 12.189], [8.03, 12.187], [8.7, 12.184], [9.46, 12.182], [10.22, 12.179], [10.9, 12.177], [11.66, 12.175], [12.42, 12.172], [13.1, 12.17], [13.86, 12.167], [14.62, 12.165], [15.29, 12.162], [16.05, 12.16], [16.81, 12.157], [17.49, 12.155], [18.25, 12.152], [19.01, 12.15], [19.69, 12.147], [20.45, 12.143], [21.21, 12.14], [21.88, 12.137], [22.64, 12.134], [23.4, 12.13], [24.08, 12.127], [24.84, 12.123], [25.6, 12.116], [26.28, 12.11], [27.04, 12.102], [27.8, 12.091], [28.47, 12.08], [29.23, 12.061], [29.99, 12.037], [30.67, 12.008], [31.43, 11.964], [32.19, 11.904], [32.87, 11.831], [33.63, 11.721], [34.39, 11.568], [35.06, 11.387], [35.82, 11.113], [36.58, 10.746], [37.26, 10.32], [38.02, 9.704], [38.78, 8.913], [39.46, 8.044], [40.22, 6.858], [40.98, 5.437], [41.65, 3.974], [42.41, 2.102], [43.17, 0.0]], "shade": [[0.0, 12.212], [0.66, 12.207], [1.4, 12.202], [2.06, 12.196], [2.8, 12.191], [3.55, 12.187], [4.21, 12.182], [4.95, 12.177], [5.69, 12.172], [6.35, 12.168], [7.09, 12.163], [7.83, 12.158], [8.49, 12.153], [9.24, 12.148], [9.98, 12.141], [10.64, 12.135], [11.38, 12.128], [12.12, 12.119], [12.78, 12.107], [13.52, 12.087], [14.27, 12.053], [14.93, 11.999], [15.67, 11.89], [16.41, 11.686], [17.07, 11.363], [17.81, 10.724], [18.55, 9.621], [19.21, 8.084], [19.96, 5.569], [20.7, 4.893], [21.36, 4.883], [22.1, 4.876], [22.84, 4.871], [23.5, 4.866], [24.24, 4.861], [24.99, 4.856], [25.65, 4.852], [26.39, 4.847], [27.13, 4.842], [27.79, 4.838], [28.53, 4.833], [29.27, 4.827], [29.93, 4.823], [30.68, 4.817], [31.42, 4.812], [32.08, 4.807], [32.82, 4.799], [33.56, 4.79], [34.22, 4.782], [34.96, 4.764], [35.71, 4.738], [36.37, 4.696], [37.11, 4.615], [37.85, 4.47], [38.51, 4.253], [39.25, 3.859], [39.99, 3.254], [40.65, 2.501], [41.4, 1.391], [42.14, 0.0]], "big": [[0.0, 18.324], [1.18, 18.321], [2.37, 18.317], [3.72, 18.314], [4.9, 18.31], [6.25, 18.306], [7.44, 18.303], [8.62, 18.299], [9.97, 18.295], [11.15, 18.292], [12.5, 18.289], [13.69, 18.286], [14.87, 18.283], [16.22, 18.28], [17.4, 18.277], [18.76, 18.273], [19.94, 18.27], [21.12, 18.267], [22.47, 18.264], [23.66, 18.261], [25.01, 18.258], [26.19, 18.255], [27.37, 18.252], [28.73, 18.248], [29.91, 18.245], [31.26, 18.242], [32.44, 18.239], [33.63, 18.236], [34.98, 18.232], [36.16, 18.229], [37.51, 18.226], [38.7, 18.223], [39.88, 18.219], [41.23, 18.214], [42.41, 18.21], [43.77, 18.205], [44.95, 18.201], [46.3, 18.197], [47.48, 18.193], [48.67, 18.189], [50.02, 18.182], [51.2, 18.174], [52.55, 18.164], [53.73, 18.156], [54.92, 18.146], [56.27, 18.128], [57.45, 18.112], [58.8, 18.085], [59.99, 18.055], [61.17, 18.018], [62.52, 17.963], [63.7, 17.9], [65.06, 17.805], [66.24, 17.697], [67.42, 17.559], [68.77, 17.352], [69.96, 17.118], [71.31, 16.772], [72.49, 16.384], [73.67, 15.898], [75.03, 15.199], [76.21, 14.437], [77.56, 13.37], [78.74, 12.243], [79.93, 10.918], [81.28, 9.147], [82.46, 7.366], [83.81, 5.064], [85.0, 2.819], [86.35, 0.0]]};
+function draw(id, pts, peaks, sc){
+  const svg=document.getElementById(id), W=440,H=280, L=46,R=48,T=16,B=36;
+  const {vmax,vstep,imax,istep,pmax}=sc;
+  const x=v=>L+(v/vmax)*(W-L-R), yi=i=>H-B-(i/imax)*(H-T-B), yp=p=>H-B-(p/pmax)*(H-T-B);
+  const ns='http://www.w3.org/2000/svg';
+  const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+  for(let v=0;v<=vmax+1e-9;v+=vstep){el('line',{x1:x(v),x2:x(v),y1:T,y2:H-B,stroke:'var(--rule)','stroke-width':1});el('text',{x:x(v),y:H-B+14,'font-size':10,'text-anchor':'middle',fill:'var(--muted)'},v)}
+  for(let i=0;i<=imax+1e-9;i+=istep){el('line',{x1:L,x2:W-R,y1:yi(i),y2:yi(i),stroke:'var(--rule)','stroke-width':1});el('text',{x:L-6,y:yi(i)+3,'font-size':10,'text-anchor':'end',fill:'var(--muted)'},+i.toFixed(1));el('text',{x:W-R+6,y:yi(i)+3,'font-size':10,fill:'var(--muted)'},Math.round(i/imax*pmax))}
+  el('text',{x:(L+W-R)/2,y:H-6,'font-size':10,'text-anchor':'middle',fill:'var(--muted)'},'Voltage (V)');
+  el('text',{x:12,y:(T+H-B)/2,'font-size':10,'text-anchor':'middle',fill:'var(--muted)',transform:`rotate(-90 12 ${(T+H-B)/2})`},'Current (A)');
+  el('text',{x:W-8,y:(T+H-B)/2,'font-size':10,'text-anchor':'middle',fill:'var(--muted)',transform:`rotate(90 ${W-8} ${(T+H-B)/2})`},'Power (W)');
+  el('path',{d:pts.map((p,k)=>(k?'L':'M')+x(p[0]).toFixed(1)+' '+yi(p[1]).toFixed(1)).join(''),fill:'none',stroke:'var(--accent)','stroke-width':2});
+  el('path',{d:pts.map((p,k)=>(k?'L':'M')+x(p[0]).toFixed(1)+' '+yp(p[0]*p[1]).toFixed(1)).join(''),fill:'none',stroke:'var(--pv)','stroke-width':1.6,'stroke-dasharray':'5 4'});
+  for(const [v,p] of peaks){const cx=x(v),cy=yp(p);el('path',{d:`M${cx} ${cy-6}L${cx+6} ${cy}L${cx} ${cy+6}L${cx-6} ${cy}z`,fill:'var(--ink)'});el('text',{x:cx-8,y:cy-9,'font-size':10,'text-anchor':'end',fill:'var(--ink)'},Math.round(p)+' W')}
+}
+const s1={vmax:50,vstep:10,imax:14,istep:3.5,pmax:420};
+draw('c1', DATA.stc, [[35.15,399.3]], s1);
+draw('c2', DATA.big, [[70.29,1197.8]], {vmax:100,vstep:20,imax:20,istep:5,pmax:1300});
+draw('c3', DATA.shade, [[17.15,194.0],[36.94,171.3]], s1);
+</script>
