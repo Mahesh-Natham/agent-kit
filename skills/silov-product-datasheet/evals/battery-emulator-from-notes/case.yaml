@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: battery-emulator-from-notes
+expected_outcome: |
+  An HTML and A4 PDF datasheet with Silov branding that keeps the real specs but drops every internal part name (RD6024, CH340, Meanwell, COM7), the version and development/planned/TBD wording, and does not invent the untested 48 A model as a shipping product without flagging it.
+context:
+  scaffold_script: place-files.sh

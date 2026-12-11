@@ -1,0 +1,359 @@
+<html
+  data-composition-variables='[
+    {"id":"lab","type":"string","label":"Lab line","default":"SMART AND CYBER-PHYSICAL SYSTEMS LAB"},
+    {"id":"dept","type":"string","label":"Department line","default":"Department of Electrical and Computer Engineering · Mahindra University, Hyderabad"},
+    {"id":"big1","type":"string","label":"Big line 1","default":"POINT-TO-POINT"},
+    {"id":"big2","type":"string","label":"Big line 2","default":"AUTONOMOUS"},
+    {"id":"big3","type":"string","label":"Big line 3","default":"ELECTRIC VEHICLE"},
+    {"id":"pk","type":"string","label":"Product kicker","default":"INTELLIGENT SURVEILLANCE"},
+    {"id":"pt1","type":"string","label":"Product title 1","default":"Surveillance"},
+    {"id":"pt2","type":"string","label":"Product title 2","default":"Autonomous"},
+    {"id":"pt3","type":"string","label":"Product title 3","default":"Vehicle"},
+    {"id":"f1t","type":"string","label":"Feature 1","default":"Autonomous Navigation"},
+    {"id":"f1d","type":"string","label":"Feature 1 line","default":"Safe point-to-point movement with intelligent path planning."},
+    {"id":"f2t","type":"string","label":"Feature 2","default":"LiDAR-Based Perception"},
+    {"id":"f2d","type":"string","label":"Feature 2 line","default":"Detects obstacles and maps its surroundings in real time."},
+    {"id":"f3t","type":"string","label":"Feature 3","default":"Dynamic Obstacle Avoidance"},
+    {"id":"f3d","type":"string","label":"Feature 3 line","default":"Adapts its path to changing environments, safely."},
+    {"id":"f4t","type":"string","label":"Feature 4","default":"Continuous Surveillance"},
+    {"id":"f4d","type":"string","label":"Feature 4 line","default":"Monitors its surroundings for reliable security operations."},
+    {"id":"bf","type":"string","label":"Built for","default":"Built for"},
+    {"id":"u1","type":"string","label":"Use 1","default":"campus security."},
+    {"id":"u2","type":"string","label":"Use 2","default":"industrial monitoring."},
+    {"id":"u3","type":"string","label":"Use 3","default":"autonomous inspection."},
+    {"id":"u4","type":"string","label":"Use 4","default":"smart security systems."},
+    {"id":"end","type":"string","label":"Closing line","default":"EXPLORE THE FUTURE OF SMART SECURITY"},
+    {"id":"accent","type":"color","label":"Accent colour","default":"#E31837"}
+  ]'
+>
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0B0D10; font-family: "Inter", sans-serif;
+      --paper: #F2F0EA; --ink: #15171A; --mute: #7D8187; --red: var(--accent, #E31837); }
+    .beat { position: absolute; inset: 0; overflow: hidden; }
+    .mono { font-family: "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .paper { background: var(--paper); }
+    .dark { background: #0B0D10; }
+    .grid { position: absolute; inset: 0; opacity: .6;
+      background-image: linear-gradient(rgba(21,23,26,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21,23,26,.06) 1px, transparent 1px);
+      background-size: 96px 96px; }
+    .gridd { position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 96px 96px; }
+    .draw { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .guide { fill: none; stroke: #9CA0A6; stroke-width: 1.6; stroke-dasharray: 6 8; }
+
+    /* 1 · blueprint */
+    #b1-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .b1-lab { position: absolute; font-size: 28px; color: var(--mute); white-space: nowrap; }
+    #b1-wp { position: absolute; left: 1316px; top: 678px; width: 26px; height: 26px; border-radius: 50%; background: var(--red); }
+
+    /* 2 · logo lockup */
+    #b2-lock { position: absolute; left: 0; right: 0; top: 318px; height: 250px; display: flex; align-items: center; justify-content: center; gap: 72px; }
+    #b2-mu { height: 210px; }
+    #b2-ev { height: 160px; }
+    #b2-rule { width: 2px; height: 170px; background: #C9CBCF; }
+    .brk { position: absolute; width: 44px; height: 44px; border-color: var(--ink); border-style: solid; border-width: 0; }
+    #brk1 { left: 520px; top: 284px; border-left-width: 3px; border-top-width: 3px; }
+    #brk2 { left: 1356px; top: 284px; border-right-width: 3px; border-top-width: 3px; }
+    #brk3 { left: 520px; top: 560px; border-left-width: 3px; border-bottom-width: 3px; }
+    #brk4 { left: 1356px; top: 560px; border-right-width: 3px; border-bottom-width: 3px; }
+    .gl { position: absolute; height: 2px; background: var(--red); }
+    #gl1 { left: 0; width: 520px; top: 442px; transform-origin: 100% 50%; }
+    #gl2 { left: 1400px; width: 520px; top: 442px; transform-origin: 0% 50%; }
+    #b2-lab { position: absolute; left: 0; right: 0; top: 662px; text-align: center; font-size: 30px; font-weight: 700; color: var(--ink); }
+    #b2-dept { position: absolute; left: 0; right: 0; top: 716px; text-align: center; font-size: 30px; color: #4A4E54; }
+
+    /* 3 · point to point */
+    #b3-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .wp { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; }
+    #wpA { left: 300px; top: 560px; background: var(--red); }
+    #wpB { left: 1620px; top: 560px; background: var(--ink); }
+    #mover { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 8px rgba(227,24,55,.18); }
+    .wpl { position: absolute; font-size: 28px; color: var(--mute); white-space: nowrap; }
+    #wplA { left: 240px; top: 600px; }
+    #wplB { left: 1540px; top: 600px; }
+    #b3-fill { position: absolute; inset: 0; background: var(--red); }
+    .big { position: absolute; left: 0; font-weight: 900; font-size: 250px; line-height: .86; letter-spacing: -0.035em; white-space: nowrap; }
+    #big1 { top: 170px; color: #FFFFFF; }
+    #big2 { top: 420px; color: #0B0D10; }
+    #big3 { position: absolute; left: 120px; top: 760px; font-size: 40px; color: #FFFFFF; letter-spacing: .3em; font-weight: 700; white-space: nowrap; }
+
+    /* 4 · product card */
+    #b4-k { position: absolute; left: 140px; top: 300px; font-size: 28px; color: var(--red); white-space: nowrap; }
+    .ptw { position: absolute; left: 140px; overflow: hidden; padding-bottom: 8px; }
+    #ptw1 { top: 360px; } #ptw2 { top: 470px; } #ptw3 { top: 580px; }
+    .pt { font-weight: 900; font-size: 104px; line-height: 1; letter-spacing: -0.03em; color: #FFFFFF; white-space: nowrap; }
+    #b4-stage { position: absolute; left: 960px; top: 250px; width: 860px; height: 484px; perspective: 1800px; }
+    #b4-card { position: absolute; left: 0; top: 0; width: 860px; height: 484px; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+    #b4-img { position: absolute; inset: 0; width: 860px; height: 484px; object-fit: cover; }
+    #b4-sheen { position: absolute; top: -20%; left: 0; width: 800px; height: 140%; mix-blend-mode: screen;
+      background: linear-gradient(105deg, rgba(0,0,0,0) 20%, rgba(255,110,150,.30) 38%, rgba(130,210,255,.34) 50%, rgba(255,240,170,.28) 62%, rgba(0,0,0,0) 80%); }
+    #b4-fig { position: absolute; left: 960px; top: 770px; font-size: 28px; color: #8A9098; white-space: nowrap; }
+    .wbw { position: absolute; top: -200px; height: 1480px; width: 3000px; left: -540px; }
+    #iw1 { background: var(--red); } #iw2 { background: #FFFFFF; } #iw3 { background: var(--paper); }
+
+    /* 5 · key features */
+    #b5-h { position: absolute; left: 120px; top: 150px; font-size: 28px; color: var(--ink); font-weight: 700; }
+    #b5-hr { position: absolute; left: 120px; top: 196px; width: 90px; height: 5px; background: var(--red); transform-origin: 0 50%; }
+    .card { position: absolute; top: 290px; width: 390px; height: 560px; border-top: 2px solid var(--ink); padding-top: 26px; }
+    #fc1 { left: 120px; } #fc2 { left: 560px; } #fc3 { left: 1000px; } #fc4 { left: 1440px; }
+    .cn { font-size: 28px; color: var(--red); font-weight: 700; }
+    .ci { width: 120px; height: 120px; margin: 26px 0 22px; display: block; }
+    .ct { font-size: 40px; font-weight: 700; line-height: 1.12; color: var(--ink); }
+    .cd { margin-top: 16px; font-size: 28px; line-height: 1.35; color: #50555B; }
+
+    /* 6 · built for */
+    #b6-a { position: absolute; left: 160px; top: 300px; font-weight: 900; font-size: 110px; color: #FFFFFF; letter-spacing: -0.03em; white-space: nowrap; }
+    #b6-slot { position: absolute; left: 160px; top: 440px; height: 150px; width: 1640px; overflow: hidden; }
+    #b6-list { position: absolute; left: 0; top: 0; }
+    .u { height: 150px; font-weight: 900; font-size: 110px; line-height: 150px; color: var(--red); letter-spacing: -0.03em; white-space: nowrap; }
+    #b6-k { position: absolute; left: 160px; top: 680px; font-size: 28px; color: #8A9098; white-space: nowrap; }
+
+    /* 7 · close */
+    #b7-fill { position: absolute; inset: 0; background: var(--paper); }
+    #b7-mu { position: absolute; left: 50%; top: 300px; width: 520px; margin-left: -260px; }
+    #b7-bar { position: absolute; left: 200px; width: 1520px; top: 600px; height: 130px; background: var(--red); transform-origin: 50% 50%; }
+    #b7-t { position: absolute; left: 200px; width: 1520px; top: 600px; height: 130px; line-height: 130px; text-align: center; font-weight: 800; font-size: 58px; color: #FFFFFF; letter-spacing: 0.01em; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+
+    <!-- 1 · blueprint drawing of the vehicle -->
+    <div id="b1" class="beat paper">
+      <div class="grid"></div>
+      <svg id="b1-svg" viewBox="0 0 1920 1080">
+        <line class="guide" x1="360" y1="712" x2="1560" y2="712" />
+        <circle class="guide" cx="930" cy="430" r="150" />
+        <circle class="guide" cx="930" cy="430" r="230" />
+        <path class="draw" pathLength="1" d="M640 480 L1250 480 L1300 530 L1300 650 L590 650 L590 530 Z" />
+        <path class="draw" pathLength="1" d="M610 600 L1280 600" />
+        <circle class="draw" pathLength="1" cx="720" cy="652" r="60" />
+        <circle class="draw" pathLength="1" cx="720" cy="652" r="26" />
+        <circle class="draw" pathLength="1" cx="1170" cy="652" r="60" />
+        <circle class="draw" pathLength="1" cx="1170" cy="652" r="26" />
+        <path class="draw" pathLength="1" d="M905 480 L905 440 L955 440 L955 480" />
+        <path class="draw" pathLength="1" d="M900 440 L960 440 L960 412 L900 412 Z" />
+        <circle class="draw" pathLength="1" cx="1010" cy="458" r="22" />
+        <path class="draw" pathLength="1" d="M720 770 L1170 770 M720 756 L720 784 M1170 756 L1170 784" />
+      </svg>
+      <div class="b1-lab mono" style="left:978px;top:240px">LiDAR · 360°</div>
+      <div class="b1-lab mono" style="left:1046px;top:398px">Camera</div>
+      <div class="b1-lab mono" style="left:870px;top:792px">Wheelbase</div>
+      <div class="b1-lab mono" style="left:1330px;top:560px">EV drive</div>
+      <div class="b1-lab mono" style="left:120px;top:120px">Fig. 01 — AEV</div>
+      <div id="b1-wp"></div>
+    </div>
+
+    <!-- 2 · logo lockup inside spec brackets -->
+    <div id="b2" class="beat paper">
+      <div class="grid"></div>
+      <div id="gl1" class="gl"></div><div id="gl2" class="gl"></div>
+      <div id="brk1" class="brk"></div><div id="brk2" class="brk"></div><div id="brk3" class="brk"></div><div id="brk4" class="brk"></div>
+      <div id="b2-lock">
+        <img id="b2-mu" src="assets/mu_stacked.png" alt="Mahindra University" />
+        <div id="b2-rule"></div>
+        <img id="b2-ev" src="assets/evolve.png" alt="EVolve Lab" />
+      </div>
+      <div id="b2-lab" class="mono" data-var-text="lab">SMART AND CYBER-PHYSICAL SYSTEMS LAB</div>
+      <div id="b2-dept" data-var-text="dept">Department of Electrical and Computer Engineering · Mahindra University, Hyderabad</div>
+    </div>
+
+    <!-- 3 · point to point -->
+    <div id="b3" class="beat paper">
+      <div class="grid"></div>
+      <svg id="b3-svg" viewBox="0 0 1920 1080">
+        <path id="b3-path" d="M300 560 C 700 330, 1220 790, 1620 560" fill="none" stroke="#15171A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16" />
+      </svg>
+      <div id="wpA" class="wp"></div><div id="wpB" class="wp"></div>
+      <div id="wplA" class="wpl mono">Waypoint A</div><div id="wplB" class="wpl mono">Waypoint B</div>
+      <div id="mover"></div>
+      <div id="b3-fill"></div>
+      <div id="big1" class="big" data-var-text="big1">POINT-TO-POINT</div>
+      <div id="big2" class="big" data-var-text="big2">AUTONOMOUS</div>
+      <div id="big3" data-var-text="big3">ELECTRIC VEHICLE</div>
+    </div>
+
+    <!-- 4 · product card -->
+    <div id="b4" class="beat dark">
+      <div class="gridd"></div>
+      <div id="b4-k" class="mono" data-var-text="pk">INTELLIGENT SURVEILLANCE</div>
+      <div id="ptw1" class="ptw"><div class="pt" data-var-text="pt1">Surveillance</div></div>
+      <div id="ptw2" class="ptw"><div class="pt" data-var-text="pt2">Autonomous</div></div>
+      <div id="ptw3" class="ptw"><div class="pt" data-var-text="pt3">Vehicle</div></div>
+      <div id="b4-stage"><div id="b4-card"><img id="b4-img" src="assets/vehicle_side.jpg" alt="The vehicle" /><div id="b4-sheen"></div></div></div>
+      <div id="b4-fig" class="mono">Fig. 02 — live demonstration</div>
+      <div id="iw1" class="wbw"></div><div id="iw2" class="wbw"></div><div id="iw3" class="wbw"></div>
+    </div>
+
+    <!-- 5 · key features -->
+    <div id="b5" class="beat paper">
+      <div class="grid"></div>
+      <div id="b5-h" class="mono">Key features</div><div id="b5-hr"></div>
+      <div id="fc1" class="card"><div class="cn mono">01</div>
+        <svg class="ci" viewBox="0 0 120 120"><path class="draw" pathLength="1" d="M20 96 C 40 40, 80 90, 100 30" /><circle class="draw" pathLength="1" cx="20" cy="96" r="9" /><circle class="draw" pathLength="1" cx="100" cy="30" r="9" /></svg>
+        <div class="ct" data-var-text="f1t">Autonomous Navigation</div><div class="cd" data-var-text="f1d">Safe point-to-point movement with intelligent path planning.</div></div>
+      <div id="fc2" class="card"><div class="cn mono">02</div>
+        <svg class="ci" viewBox="0 0 120 120"><circle class="draw" pathLength="1" cx="30" cy="60" r="10" /><path class="draw" pathLength="1" d="M52 36 A 34 34 0 0 1 52 84" /><path class="draw" pathLength="1" d="M70 22 A 54 54 0 0 1 70 98" /><path class="draw" pathLength="1" d="M88 10 A 74 74 0 0 1 88 110" /></svg>
+        <div class="ct" data-var-text="f2t">LiDAR-Based Perception</div><div class="cd" data-var-text="f2d">Detects obstacles and maps its surroundings in real time.</div></div>
+      <div id="fc3" class="card"><div class="cn mono">03</div>
+        <svg class="ci" viewBox="0 0 120 120"><path class="draw" pathLength="1" d="M45 45 L75 45 L75 75 L45 75 Z" /><path class="draw" pathLength="1" d="M10 60 L28 60 C 34 20, 86 20, 92 60 L110 60" /></svg>
+        <div class="ct" data-var-text="f3t">Dynamic Obstacle Avoidance</div><div class="cd" data-var-text="f3d">Adapts its path to changing environments, safely.</div></div>
+      <div id="fc4" class="card"><div class="cn mono">04</div>
+        <svg class="ci" viewBox="0 0 120 120"><path class="draw" pathLength="1" d="M8 60 C 30 26, 90 26, 112 60 C 90 94, 30 94, 8 60 Z" /><circle class="draw" pathLength="1" cx="60" cy="60" r="16" /></svg>
+        <div class="ct" data-var-text="f4t">Continuous Surveillance</div><div class="cd" data-var-text="f4d">Monitors its surroundings for reliable security operations.</div></div>
+    </div>
+
+    <!-- 6 · built for -->
+    <div id="b6" class="beat dark">
+      <div class="gridd"></div>
+      <div id="b6-a" data-var-text="bf">Built for</div>
+      <div id="b6-slot"><div id="b6-list">
+        <div class="u" data-var-text="u1">campus security.</div><div class="u" data-var-text="u2">industrial monitoring.</div>
+        <div class="u" data-var-text="u3">autonomous inspection.</div><div class="u" data-var-text="u4">smart security systems.</div>
+      </div></div>
+      <div id="b6-k" class="mono">Where it can be used</div>
+    </div>
+
+    <!-- 7 · close -->
+    <div id="b7" class="beat">
+      <div id="b7-fill"></div>
+      <img id="b7-mu" src="assets/logo_mu.png" alt="Mahindra University" />
+      <div id="b7-bar"></div>
+      <div id="b7-t" data-var-text="end">EXPLORE THE FUTURE OF SMART SECURITY</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      if (v.accent) document.getElementById("root").style.setProperty("--accent", v.accent);
+      document.querySelectorAll("[data-var-text]").forEach(function (el) { if (v[el.dataset.varText]) el.textContent = v[el.dataset.varText]; });
+
+      const tl = gsap.timeline({ paused: true });
+      const OFF = 3100;
+      const beats = ["#b1", "#b2", "#b3", "#b4", "#b5", "#b6", "#b7"];
+      const at = [0, 1.8, 4.7, 7.1, 9.4, 12.9, 14.9, 17.5];
+
+      // starting states
+      gsap.set(beats.slice(1), { autoAlpha: 0 });
+      gsap.set(".b1-lab", { opacity: 0, y: 8 });
+      gsap.set("#b1-wp", { scale: 0 });
+      gsap.set(".guide", { opacity: 0 });
+      gsap.set(".brk", { scale: 1.25, opacity: 0 });
+      gsap.set(".gl", { scaleX: 0 });
+      gsap.set(["#b2-mu", "#b2-ev"], { opacity: 0, y: 26 });
+      gsap.set("#b2-rule", { scaleY: 0 });
+      gsap.set(["#b2-lab", "#b2-dept"], { opacity: 0, y: 14 });
+      gsap.set(["#wpA", "#wpB", "#mover"], { scale: 0 });
+      gsap.set(".wpl", { opacity: 0 });
+      gsap.set("#b3-svg", { clipPath: "inset(0% 100% 0% 0%)" });
+      gsap.set("#b3-fill", { clipPath: "circle(0px at 1620px 560px)" });
+      gsap.set("#big1", { x: 1900 });
+      gsap.set("#big2", { x: -1900 });
+      gsap.set("#big3", { opacity: 0, y: 16 });
+      gsap.set("#b4-k", { opacity: 0 });
+      gsap.set(".pt", { yPercent: 110 });
+      gsap.set("#b4-card", { rotationY: -26, rotationX: 8, scale: 0.86, opacity: 0 });
+      gsap.set("#b4-sheen", { x: -1000 });
+      gsap.set("#b4-fig", { opacity: 0 });
+      gsap.set(".wbw", { x: -OFF, skewX: -16 });
+      gsap.set("#b5-h", { opacity: 0 });
+      gsap.set("#b5-hr", { scaleX: 0 });
+      gsap.set(".card", { opacity: 0, y: 40 });
+      gsap.set("#b6-a", { opacity: 0, x: -40 });
+      gsap.set("#b6-list", { y: 150 });
+      gsap.set("#b6-k", { opacity: 0 });
+      gsap.set("#b7-fill", { clipPath: "inset(100% 0% 0% 0%)" });
+      gsap.set("#b7-mu", { opacity: 0, y: 20 });
+      gsap.set("#b7-bar", { scaleX: 0 });
+      gsap.set("#b7-t", { opacity: 0, y: 14 });
+
+      // beat switches (the outgoing beat hides a frame after the next one shows)
+      beats.forEach(function (b, i) {
+        if (i > 0) tl.set(b, { autoAlpha: 1 }, at[i]);
+        if (i < beats.length - 1) tl.set(b, { autoAlpha: 0 }, at[i + 1] + 0.04);
+      });
+
+      // 1 · the vehicle draws itself as a blueprint
+      tl.to("#b1 .draw", { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut", stagger: 0.06 }, 0.1);
+      tl.to("#b1 .guide", { opacity: 1, duration: 0.6, ease: "power1.out", stagger: 0.12 }, 0.25);
+      tl.to(".b1-lab", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.08 }, 0.8);
+      tl.to("#b1-wp", { scale: 1, duration: 0.45, ease: "back.out(3)" }, 1.35);
+      tl.to("#b1-svg", { scale: 0.94, opacity: 0, duration: 0.3, ease: "power2.in", transformOrigin: "50% 50%" }, at[1] - 0.3);
+      tl.to(".b1-lab, #b1-wp", { opacity: 0, duration: 0.25, ease: "power2.in" }, at[1] - 0.3);
+
+      // 2 · brackets snap in, logos rise, red guide lines run out to the edges
+      tl.to(".brk", { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.04 }, at[1] + 0.05);
+      tl.to(".gl", { scaleX: 1, duration: 0.6, ease: "power3.out" }, at[1] + 0.25);
+      tl.to("#b2-mu", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, at[1] + 0.2);
+      tl.to("#b2-rule", { scaleY: 1, duration: 0.45, ease: "power3.out" }, at[1] + 0.35);
+      tl.to("#b2-ev", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, at[1] + 0.42);
+      tl.to(["#b2-lab", "#b2-dept"], { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", stagger: 0.12 }, at[1] + 0.5);
+      tl.to(["#b2-lock", "#b2-lab", "#b2-dept"], { y: -40, opacity: 0, duration: 0.3, ease: "power2.in" }, at[2] - 0.3);
+      tl.to(".brk", { scale: 0.7, opacity: 0, duration: 0.3, ease: "power2.in" }, at[2] - 0.3);
+      tl.to(".gl", { scaleX: 0, duration: 0.3, ease: "power2.in" }, at[2] - 0.3);
+
+      // 3 · waypoint A to B, then B floods the frame red with oversized type
+      const path = document.getElementById("b3-path");
+      const L = path.getTotalLength();
+      const mv = document.getElementById("mover");
+      const pr = { p: 0 };
+      function place() { const pt = path.getPointAtLength(L * pr.p); gsap.set(mv, { x: pt.x, y: pt.y }); }
+      place();
+      tl.to("#wpA", { scale: 1, duration: 0.35, ease: "back.out(3)" }, at[2] + 0.05);
+      tl.to("#wplA", { opacity: 1, duration: 0.3 }, at[2] + 0.12);
+      tl.to("#b3-svg", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.inOut" }, at[2] + 0.15);
+      tl.to("#wpB", { scale: 1, duration: 0.35, ease: "back.out(3)" }, at[2] + 0.55);
+      tl.to("#wplB", { opacity: 1, duration: 0.3 }, at[2] + 0.62);
+      tl.to("#mover", { scale: 1, duration: 0.2 }, at[2] + 0.25);
+      tl.to(pr, { p: 1, duration: 0.85, ease: "power2.inOut", onUpdate: place }, at[2] + 0.3);
+      tl.to("#b3-fill", { clipPath: "circle(2300px at 1620px 560px)", duration: 0.55, ease: "power3.in" }, at[2] + 1.1);
+      tl.to("#big1", { x: -60, duration: 1.0, ease: "expo.out" }, at[2] + 1.4);
+      tl.to("#big2", { x: 60, duration: 1.0, ease: "expo.out" }, at[2] + 1.5);
+      tl.to("#big3", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, at[2] + 1.8);
+      tl.to("#big1", { x: -200, duration: 1.3, ease: "none" }, at[2] + 2.4);
+      tl.to("#big2", { x: 130, duration: 1.3, ease: "none" }, at[2] + 2.5);
+
+      // 4 · dark product card with an iridescent sweep, then the angled-bar wipe
+      tl.to("#b4-k", { opacity: 1, duration: 0.4 }, at[3] + 0.1);
+      tl.to(".pt", { yPercent: 0, duration: 0.6, ease: "power4.out", stagger: 0.1 }, at[3] + 0.15);
+      tl.to("#b4-card", { rotationY: -8, rotationX: 2, scale: 1, opacity: 1, duration: 1.3, ease: "expo.out" }, at[3] + 0.1);
+      tl.to("#b4-card", { rotationY: -3, duration: 1.0, ease: "none" }, at[3] + 1.4);
+      tl.to("#b4-sheen", { x: 1000, duration: 1.3, ease: "power2.inOut" }, at[3] + 0.6);
+      tl.to("#b4-fig", { opacity: 1, duration: 0.4 }, at[3] + 0.6);
+      tl.to("#iw1", { x: 0, duration: 0.34, ease: "power3.in" }, at[4] - 0.42);
+      tl.to("#iw2", { x: 0, duration: 0.32, ease: "power3.in" }, at[4] - 0.36);
+      tl.to("#iw3", { x: 0, duration: 0.30, ease: "power3.in" }, at[4] - 0.30);
+
+      // 5 · key features: cards rise, line icons draw on
+      tl.to("#b5-h", { opacity: 1, duration: 0.35 }, at[4] + 0.05);
+      tl.to("#b5-hr", { scaleX: 1, duration: 0.45, ease: "power3.out" }, at[4] + 0.1);
+      ["#fc1", "#fc2", "#fc3", "#fc4"].forEach(function (c, i) {
+        const t0 = at[4] + 0.15 + i * 0.28;
+        tl.to(c, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, t0);
+        tl.to(c + " .draw", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut", stagger: 0.1 }, t0 + 0.1);
+      });
+      tl.to(".card", { y: -30, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.04 }, at[5] - 0.42);
+      tl.to(["#b5-h", "#b5-hr"], { opacity: 0, duration: 0.25 }, at[5] - 0.3);
+
+      // 6 · built for … (rolling word slot)
+      tl.to("#b6-a", { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, at[5] + 0.02);
+      tl.to("#b6-k", { opacity: 1, duration: 0.4 }, at[5] + 0.3);
+      [0, -150, -300, -450].forEach(function (y, i) {
+        tl.to("#b6-list", { y: y, duration: 0.3, ease: "power3.inOut" }, at[5] + 0.12 + i * 0.38);
+      });
+
+      // 7 · paper rises, logo, then the red closing banner
+      tl.to("#b7-fill", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.inOut" }, at[6] - 0.02);
+      tl.to("#b7-mu", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at[6] + 0.25);
+      tl.to("#b7-bar", { scaleX: 1, duration: 0.5, ease: "power4.out" }, at[6] + 0.45);
+      tl.to("#b7-t", { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at[6] + 0.65);
+
+      tl.set({}, {}, 17.5);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>
+</html>

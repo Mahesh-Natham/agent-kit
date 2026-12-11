@@ -1,0 +1,161 @@
+<html
+  data-composition-variables='[
+    {"id":"k1","type":"string","label":"Outbound kicker","default":"01 · Outbound"},
+    {"id":"n1","type":"string","label":"Outbound title","default":"The outbound leg"},
+    {"id":"s1","type":"string","label":"Outbound line","default":"Autonomous mode · following a waypoint route"},
+    {"id":"k2","type":"string","label":"Close-up kicker","default":"02 · Details"},
+    {"id":"n2","type":"string","label":"Close-up title","default":"Up close"},
+    {"id":"s2","type":"string","label":"Close-up line","default":"Sensor dome · electric powertrain · onboard computer"},
+    {"id":"k3","type":"string","label":"Crowd kicker","default":"04 · Reactions"},
+    {"id":"n3","type":"string","label":"Crowd title","default":"The crowd"},
+    {"id":"s3","type":"string","label":"Crowd line","default":"Visitors stop for a closer look"},
+    {"id":"k4","type":"string","label":"Return kicker","default":"05 · Return"},
+    {"id":"n4","type":"string","label":"Return title","default":"The return leg"},
+    {"id":"s4","type":"string","label":"Return line","default":"Back to the start, one waypoint at a time"},
+    {"id":"w1","type":"string","label":"Collage word 1","default":"NAVIGATION"},
+    {"id":"w2","type":"string","label":"Collage word 2","default":"PERCEPTION"},
+    {"id":"w3","type":"string","label":"Collage word 3","default":"CONTROL"},
+    {"id":"w4","type":"string","label":"Collage word 4","default":"POWER"},
+    {"id":"ck","type":"string","label":"Collage kicker","default":"03 · One system"},
+    {"id":"mode","type":"string","label":"Mode tag","default":"AUTONOMOUS MODE"},
+    {"id":"accent","type":"color","label":"Accent colour","default":"#E31837"}
+  ]'
+>
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; color: #F2F4F7; }
+
+    /* section wipe: angled brand bars that cover the frame at the cut */
+    .wb { position: absolute; top: -200px; height: 1480px; width: 3000px; left: -540px; transform: skewX(-16deg); }
+    #wb1 { background: var(--accent, #E31837); z-index: 60; }
+    #wb2 { background: #F2F4F7; z-index: 61; }
+    #wb3 { background: #0B0D10; z-index: 62; }
+
+    /* lower thirds (kicker style, adapted from lt-kicker-name) */
+    .lt { position: absolute; left: 192px; bottom: 140px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .lt-kw { overflow: hidden; }
+    .lt-k { display: inline-block; font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF;
+      background: var(--accent, #E31837); padding: 6px 16px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .lt-nw { overflow: hidden; padding-bottom: 4px; }
+    .lt-n { font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap;
+      color: #FFFFFF; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+    .lt-base { height: 6px; width: 100%; background: var(--accent, #E31837); border-radius: 3px; transform-origin: 0% 50%; }
+    .lt-s { font-family: "Inter", sans-serif; font-size: 30px; color: #E4E8EC; white-space: nowrap; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+
+    /* collage: one word per column, plus a kicker */
+    .cww { position: absolute; top: 846px; width: 465px; height: 64px; overflow: hidden; text-align: center; }
+    .cw { font-weight: 800; font-size: 46px; letter-spacing: .14em; color: #FFFFFF; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+    .cwl { position: absolute; top: 916px; width: 120px; height: 5px; background: var(--accent, #E31837); transform-origin: 50% 50%; }
+    #cww1 { left: 12px; }   #cwl1 { left: 184px; }
+    #cww2 { left: 489px; }  #cwl2 { left: 661px; }
+    #cww3 { left: 966px; }  #cwl3 { left: 1138px; }
+    #cww4 { left: 1443px; } #cwl4 { left: 1615px; }
+    #ckw { position: absolute; left: 0; right: 0; top: 112px; text-align: center; overflow: hidden; height: 48px; }
+    #ck { display: inline-block; font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: #FFFFFF; background: var(--accent, #E31837); padding: 6px 16px; }
+
+    /* autonomous mode tag */
+    #mode { position: absolute; right: 192px; top: 112px; display: flex; align-items: center; gap: 14px; padding: 12px 22px;
+      border-radius: 40px; background: rgba(8,11,15,.62); font-family: "Inter", sans-serif; font-weight: 600; font-size: 28px;
+      letter-spacing: .14em; color: #F2F4F7; opacity: 0; }
+    #mode-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent, #E31837); }
+  </style>
+
+  <div id="root" data-composition-id="titles" data-width="1920" data-height="1080">
+    <div id="lt1" class="lt" data-layout-allow-overlap><div class="lt-kw" data-layout-allow-overflow><span class="lt-k" data-var-text="k1">01 · Outbound</span></div>
+      <div class="lt-nw" data-layout-allow-overflow><div class="lt-n" data-var-text="n1">The outbound leg</div></div><div class="lt-base"></div>
+      <div class="lt-s" data-var-text="s1">Autonomous mode · following a waypoint route</div></div>
+    <div id="lt2" class="lt" data-layout-allow-overlap><div class="lt-kw" data-layout-allow-overflow><span class="lt-k" data-var-text="k2">02 · Details</span></div>
+      <div class="lt-nw" data-layout-allow-overflow><div class="lt-n" data-var-text="n2">Up close</div></div><div class="lt-base"></div>
+      <div class="lt-s" data-var-text="s2">Sensor dome · electric powertrain · onboard computer</div></div>
+    <div id="lt3" class="lt" data-layout-allow-overlap><div class="lt-kw" data-layout-allow-overflow><span class="lt-k" data-var-text="k3">04 · Reactions</span></div>
+      <div class="lt-nw" data-layout-allow-overflow><div class="lt-n" data-var-text="n3">The crowd</div></div><div class="lt-base"></div>
+      <div class="lt-s" data-var-text="s3">Visitors stop for a closer look</div></div>
+    <div id="lt4" class="lt" data-layout-allow-overlap><div class="lt-kw" data-layout-allow-overflow><span class="lt-k" data-var-text="k4">05 · Return</span></div>
+      <div class="lt-nw" data-layout-allow-overflow><div class="lt-n" data-var-text="n4">The return leg</div></div><div class="lt-base"></div>
+      <div class="lt-s" data-var-text="s4">Back to the start, one waypoint at a time</div></div>
+
+    <div id="ckw" data-layout-allow-overflow><span id="ck" data-var-text="ck">03 · One system</span></div>
+    <div id="cww1" class="cww" data-layout-allow-overflow><div class="cw" data-var-text="w1">NAVIGATION</div></div><div id="cwl1" class="cwl"></div>
+    <div id="cww2" class="cww" data-layout-allow-overflow><div class="cw" data-var-text="w2">PERCEPTION</div></div><div id="cwl2" class="cwl"></div>
+    <div id="cww3" class="cww" data-layout-allow-overflow><div class="cw" data-var-text="w3">CONTROL</div></div><div id="cwl3" class="cwl"></div>
+    <div id="cww4" class="cww" data-layout-allow-overflow><div class="cw" data-var-text="w4">POWER</div></div><div id="cwl4" class="cwl"></div>
+
+    <div id="mode"><div id="mode-dot"></div><div data-var-text="mode">AUTONOMOUS MODE</div></div>
+
+    <div id="wb1" class="wb" data-layout-allow-overflow data-layout-allow-overlap></div><div id="wb2" class="wb" data-layout-allow-overflow data-layout-allow-overlap></div><div id="wb3" class="wb" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+
+  <script>
+    (function () {
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      if (v.accent) document.getElementById("root").style.setProperty("--accent", v.accent);
+      document.querySelectorAll("[data-var-text]").forEach(function (el) {
+        if (v[el.dataset.varText]) el.textContent = v[el.dataset.varText];
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const OFF = 3100;   // bar parked fully off-screen
+
+      // section wipes: bars sweep in, the dark bar covers the frame at the cut (T), then they sweep out
+      // starting states (set before the timeline, so frame 0 is already clean)
+      gsap.set(".wb", { x: -OFF });
+      gsap.set(".lt-k", { y: -48, autoAlpha: 0 });
+      gsap.set(".lt-n", { yPercent: 105, autoAlpha: 0 });
+      gsap.set(".lt-base", { scaleX: 0 });
+      gsap.set(".lt-s", { opacity: 0 });
+      gsap.set("#ck", { yPercent: -110, autoAlpha: 0 });
+      gsap.set(".cw", { yPercent: 110, autoAlpha: 0 });
+      gsap.set(".cwl", { scaleX: 0 });
+      [55.5, 75.5, 90.5, 102.5].forEach(function (T) {
+        tl.fromTo("#wb1", { x: -OFF }, { x: 0, duration: 0.34, ease: "power3.in" }, T - 0.42);
+        tl.fromTo("#wb2", { x: -OFF }, { x: 0, duration: 0.32, ease: "power3.in" }, T - 0.36);
+        tl.fromTo("#wb3", { x: -OFF }, { x: 0, duration: 0.30, ease: "power3.in" }, T - 0.30);
+        tl.to("#wb3", { x: OFF, duration: 0.42, ease: "power3.out" }, T + 0.04);
+        tl.to("#wb2", { x: OFF, duration: 0.42, ease: "power3.out" }, T + 0.10);
+        tl.to("#wb1", { x: OFF, duration: 0.42, ease: "power3.out" }, T + 0.16);
+        tl.set(".wb", { x: -OFF }, T + 0.62);
+      });
+
+      // lower thirds: kicker drops in, title rises out of its mask, accent baseline draws, line fades up
+      [["#lt1", 26.4, 31.6], ["#lt2", 56.3, 60.8], ["#lt3", 91.2, 95.6], ["#lt4", 103.3, 108.6]].forEach(function (L) {
+        const id = L[0], a = L[1], b = L[2];
+        tl.set([id + " .lt-k", id + " .lt-n"], { autoAlpha: 1 }, a);
+        tl.fromTo(id + " .lt-k", { y: -48 }, { y: 0, duration: 0.42, ease: "back.out(2)" }, a);
+        tl.fromTo(id + " .lt-n", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, a + 0.18);
+        tl.fromTo(id + " .lt-base", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power4.out" }, a + 0.36);
+        tl.fromTo(id + " .lt-s", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, a + 0.5);
+        tl.to(id + " .lt-base", { scaleX: 0, duration: 0.3, ease: "power2.in" }, b);
+        tl.to(id + " .lt-s", { opacity: 0, duration: 0.25, ease: "power2.in" }, b);
+        tl.to(id + " .lt-n", { yPercent: -105, duration: 0.35, ease: "power2.in" }, b + 0.05);
+        tl.to(id + " .lt-k", { y: -48, duration: 0.3, ease: "power2.in" }, b + 0.1);
+        tl.set([id + " .lt-k", id + " .lt-n"], { autoAlpha: 0 }, b + 0.45);
+      });
+
+      // collage: kicker, then each word rises in its column as the narrator says it
+      tl.set("#ck", { autoAlpha: 1 }, 75.9);
+      tl.fromTo("#ck", { yPercent: -110 }, { yPercent: 0, duration: 0.45, ease: "back.out(1.8)" }, 75.9);
+      [["#cww1 .cw", "#cwl1", 75.52], ["#cww2 .cw", "#cwl2", 76.96], ["#cww3 .cw", "#cwl3", 78.26], ["#cww4 .cw", "#cwl4", 79.44]].forEach(function (W) {
+        tl.set(W[0], { autoAlpha: 1 }, W[2]);
+        tl.fromTo(W[0], { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, W[2]);
+        tl.fromTo(W[1], { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, W[2] + 0.15);
+      });
+      tl.to(".cw", { yPercent: -110, duration: 0.4, ease: "power2.in", stagger: 0.06 }, 89.4);
+      tl.to(".cwl", { scaleX: 0, duration: 0.3, ease: "power2.in" }, 89.4);
+      tl.to("#ck", { yPercent: -110, duration: 0.35, ease: "power2.in" }, 89.5);
+      tl.set([".cw", "#ck"], { autoAlpha: 0 }, 90.0);
+
+      // autonomous mode tag while the vehicle drives itself
+      [[0.5, 7.0], [26.0, 55.0], [60.0, 75.0], [91.0, 124.8]].forEach(function (M) {
+        tl.fromTo("#mode", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, M[0]);
+        const pulses = Math.max(1, Math.floor((M[1] - M[0] - 0.6) / 1.2));
+        tl.fromTo("#mode-dot", { opacity: 1 }, { opacity: 0.25, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: pulses * 2 - 1 }, M[0] + 0.4);
+        tl.to("#mode", { opacity: 0, duration: 0.35, ease: "power2.in" }, M[1]);
+      });
+
+      tl.set({}, {}, 156);
+      window.__timelines["titles"] = tl;
+    })();
+  </script>
+</template>
+</html>

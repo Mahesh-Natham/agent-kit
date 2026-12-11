@@ -1,0 +1,60 @@
+{
+  "engine": "edge",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "note": "Each line: text, speed (1.0 = normal), pause after it in seconds, gain in dB. Edit here and rerun scripts/make_vo.py.",
+  "sections": [
+    {"id": "01_hook", "start": 0.6, "slot": 8, "mood": "quiet, intimate, a hint of wonder",
+     "lines": [
+       {"text": "No driver at the wheel.", "speed": 0.86, "pause": 0.7, "gain": 0},
+       {"text": "Just a route...", "speed": 0.88, "pause": 0.35, "gain": 0},
+       {"text": "and a vehicle that knows how to follow it.", "speed": 0.92, "pause": 0, "gain": 1}
+     ]},
+    {"id": "03_outbound", "start": 25.5, "slot": 30, "mood": "warm, proud, conversational",
+     "lines": [
+       {"text": "This is our Point-to-Point Autonomous Electric Vehicle,", "speed": 0.95, "pause": 0.25, "gain": 1},
+       {"text": "built at the Smart and Cyber-Physical Systems Lab, Mahindra University.", "speed": 1.0, "pause": 0.9, "gain": 0},
+       {"text": "Today, it's out on the expo floor, finding its way down a busy aisle!", "speed": 1.04, "pause": 0.9, "gain": 1},
+       {"text": "Before it set off, we gave it a route.", "speed": 1.0, "pause": 0.2, "gain": 0},
+       {"text": "A series of waypoints.", "speed": 0.92, "pause": 0.6, "gain": 0},
+       {"text": "From here on, it steers and controls its own speed...", "speed": 1.0, "pause": 0.3, "gain": 0},
+       {"text": "one point to the next.", "speed": 0.9, "pause": 0, "gain": 0}
+     ]},
+    {"id": "04_meet", "start": 55.5, "slot": 20, "mood": "curious, close, a little playful",
+     "lines": [
+       {"text": "Up close, it's compact by design.", "speed": 1.0, "pause": 0.7, "gain": 0},
+       {"text": "The dome on top carries its sensors,", "speed": 1.02, "pause": 0.2, "gain": 0},
+       {"text": "reading the people, the stalls, anything in its path.", "speed": 1.04, "pause": 0.7, "gain": 0},
+       {"text": "Below that, an electric powertrain,", "speed": 1.0, "pause": 0.2, "gain": 0},
+       {"text": "with steering and acceleration handled by the onboard computer, in real time.", "speed": 1.06, "pause": 0, "gain": 0}
+     ]},
+    {"id": "05_collage", "start": 75.5, "slot": 15, "mood": "punchy, rhythmic, confident",
+     "lines": [
+       {"text": "Navigation.", "speed": 0.9, "pause": 0.45, "gain": 1},
+       {"text": "Perception.", "speed": 0.9, "pause": 0.45, "gain": 1},
+       {"text": "Control.", "speed": 0.9, "pause": 0.45, "gain": 1},
+       {"text": "Power.", "speed": 0.88, "pause": 0.8, "gain": 2},
+       {"text": "Each part built and tuned by the team...", "speed": 0.98, "pause": 0.3, "gain": 0},
+       {"text": "working together as one system.", "speed": 0.92, "pause": 0, "gain": 0}
+     ]},
+    {"id": "06_reactions", "start": 90.5, "slot": 12, "mood": "light, smiling, lively",
+     "lines": [
+       {"text": "And people noticed!", "speed": 1.02, "pause": 0.6, "gain": 1},
+       {"text": "Some stopped to watch.", "speed": 1.06, "pause": 0.25, "gain": 0},
+       {"text": "Some walked alongside.", "speed": 1.06, "pause": 0.25, "gain": 0},
+       {"text": "Others gathered round for a closer look.", "speed": 1.02, "pause": 0, "gain": 0}
+     ]},
+    {"id": "07_return", "start": 102.5, "slot": 23, "mood": "calm satisfaction, reassuring",
+     "lines": [
+       {"text": "Then... the journey back.", "speed": 0.9, "pause": 0.7, "gain": 0},
+       {"text": "The same aisle, the other direction, one waypoint at a time,", "speed": 0.98, "pause": 0.3, "gain": 0},
+       {"text": "until it rolls in, right where it started.", "speed": 0.94, "pause": 1.0, "gain": 1},
+       {"text": "And if a driver ever needs to step in?", "speed": 1.0, "pause": 0.3, "gain": 0},
+       {"text": "Manual mode is always there.", "speed": 0.96, "pause": 0, "gain": 0}
+     ]},
+    {"id": "08_closing", "start": 125.5, "slot": 10, "mood": "slow, proud, final",
+     "lines": [
+       {"text": "Every journey begins with a waypoint.", "speed": 0.84, "pause": 0.8, "gain": 1},
+       {"text": "We are engineering the intelligence to reach it.", "speed": 0.86, "pause": 0, "gain": 1}
+     ]}
+  ]
+}

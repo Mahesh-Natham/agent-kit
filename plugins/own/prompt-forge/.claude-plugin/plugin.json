@@ -1,0 +1,5 @@
+{
+  "name": "prompt-forge",
+  "version": "0.1.0",
+  "description": "Turns vague requests into clear, researched build prompts using a cheaper model (Haiku or Sonnet) sized to the job, and points the main model at the skills that fit."
+}

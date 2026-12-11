@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reexplain-linked-tunnel-step
+expected_outcome: |
+  Re-explains only that one step, slower, in numbered sub-steps, naming the wires by what they carry (no SR numbers), says what it looks like when done, and ends with Ctrl+S then next.

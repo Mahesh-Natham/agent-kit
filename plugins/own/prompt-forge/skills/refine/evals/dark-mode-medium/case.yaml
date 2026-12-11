@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: dark-mode-medium
+expected_outcome: |
+  Routed as medium to a Haiku helper with no web search and at most 2 questions; short prompt with scope, done-when checks and assumptions.

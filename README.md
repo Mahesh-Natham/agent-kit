@@ -16,6 +16,10 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
   - `cad-and-patent-drawings`: SolidWorks COM/MCP rendering, Z-up alignment, watermark-free B&W HLR patent art, and 3-tier Form 2 drawing packages.
   - `academic-papers-and-submissions`: IEEE journal-first manuscripts, course projects, and in-place formatted `.docx` submissions.
   - `expressive-audio-and-storytelling`: Free local multi-character audio drama and expressive storytelling TTS pipelines.
+  - `silov-product-datasheet`: customer-ready Silov product datasheets.
+  - `vidsmith-frame`: my video-editing workflow and fixes.
+  - LabVIEW: `labview-com-test`, `labview-step-coach`, `legacy-app-rebuild`.
+  - Workflow: `auto-effort`, `refine`, `mine-skills`.
 - **Routines** (`routines/`), all run in the cloud:
   - daily deadline scan to calendar reminders, 09:00 IST;
   - Sunday weekly review email, 09:00 IST;
@@ -23,6 +27,8 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
 - **My own plugins** (`plugins/own/`, listed in `.claude-plugin/marketplace.json`):
   - `context-handoff`: watches context size, offers a one-click handoff to a fresh chat, and learns from each handoff.
     Install: `/plugin marketplace add Mahesh-Natham/agent-kit`, then `/plugin install context-handoff@agent-kit`.
+  - `prompt-forge`: `/refine` turns vague requests into researched build prompts with a cheaper helper model; `/mine-skills` proposes new skills from past chats.
+  - `social-media-manager`: content calendar and per-platform drafts, published only after approval.
 - **Plugins** (`plugins/`): ponytail, taste-skill, skins, reflect-mod, the token-saving mods and others. Local-only marketplaces are copied into `plugins/vendor/`.
 - **Memory** (`memory/`): who I am, my projects and how I like to work.
 - **Ports** (`ports/agents-md/`): versions for tools that use `AGENTS.md` (Antigravity).

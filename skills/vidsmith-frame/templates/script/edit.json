@@ -1,0 +1,27 @@
+{
+  "note": "v2 picture edit (4K). 'at' = when the shot is on screen (s). src/src2 = select id (raw clip + rotation from scripts/selects.json) or a brand .mp4. 'from' = seconds after that select's in-point. layout: single | pair | columns. tr = transition into the shot: cut | fade | fadeblack | whipl | whipr (shape wipes at section starts are drawn by the graphics layer over a cut). push = slow zoom-in amount (0 = none). stab = stabilise (default true).",
+  "end": 156.0,
+  "shots": [
+    {"at": 0.0,   "src": "01", "from": 0.0, "push": 0.05},
+    {"at": 8.0,   "src": "brand/intro_4k.mp4", "tr": "fadeblack", "tlen": 0.6, "stab": false},
+    {"at": 25.5,  "src": "02", "from": 1.0, "tr": "fadeblack", "tlen": 0.6},
+    {"at": 31.0,  "src": "03", "from": 4.0, "tr": "whipl"},
+    {"at": 38.0,  "src": "04", "from": 4.0, "layout": "pair", "src2": "06", "from2": 0.5, "tr": "cut"},
+    {"at": 46.0,  "src": "05", "from": 2.0, "tr": "cut"},
+    {"at": 55.5,  "src": "07", "from": 0.0, "tr": "cut"},
+    {"at": 59.5,  "src": "08", "from": 2.0, "tr": "cut"},
+    {"at": 63.5,  "src": "10", "from": 0.5, "layout": "pair", "src2": "11", "from2": 1.0, "tr": "whipr"},
+    {"at": 67.5,  "src": "13", "from": 3.0, "tr": "cut"},
+    {"at": 71.5,  "src": "14", "from": 6.0, "tr": "fade"},
+    {"at": 75.5,  "layout": "columns", "src": "collage", "tr": "cut",
+     "cols": [{"src": "03", "from": 12.0}, {"src": "04", "from": 6.0}, {"src": "13", "from": 2.0}, {"src": "14", "from": 4.0}]},
+    {"at": 90.5,  "src": "15", "from": 6.0, "tr": "cut"},
+    {"at": 95.0,  "src": "17", "from": 0.5, "layout": "pair", "src2": "18", "from2": 4.0, "tr": "whipl"},
+    {"at": 102.5, "src": "19", "from": 3.0, "tr": "cut"},
+    {"at": 108.0, "src": "20", "from": 0.5, "tr": "whipr"},
+    {"at": 111.0, "src": "21", "from": 12.0, "tr": "cut"},
+    {"at": 118.0, "src": "22", "from": 2.0, "tr": "fade"},
+    {"at": 125.5, "src": "23", "from": 2.0, "tr": "fade", "tlen": 1.0},
+    {"at": 136.0, "src": "brand/outro_4k.mp4", "tr": "fadeblack", "tlen": 1.0, "stab": false}
+  ]
+}

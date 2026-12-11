@@ -1,0 +1,11 @@
+{
+  "name": "prompt-forge-local",
+  "owner": { "name": "Mahesh" },
+  "plugins": [
+    {
+      "name": "refine-avatar",
+      "source": "./mods/refine-avatar",
+      "description": "Shows a row above the prompt while the refine helper is working: model, what it is doing, searches and seconds."
+    }
+  ]
+}

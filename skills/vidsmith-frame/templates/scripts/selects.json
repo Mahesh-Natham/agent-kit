@@ -1,0 +1,28 @@
+{
+  "_note": "One entry per selected moment: clip (time stamp in the raw file name), in/out seconds, rotate (0, cw, ccw, 180), section and a short description. Edit freely, then run: python scripts/make_selects.py",
+  "selects": [
+    {"id": "01", "name": "hook_hall_drive",      "clip": "141407", "in": 22, "out": 36, "rotate": 0,     "section": "hook",     "what": "wide: vehicle drives itself through the busy lit hall"},
+    {"id": "02", "name": "follow_crowd",         "clip": "135650", "in": 8,  "out": 19, "rotate": 0,     "section": "outbound", "what": "following from behind as visitors walk alongside"},
+    {"id": "03", "name": "follow_aisle_wide",    "clip": "135719", "in": 16, "out": 42, "rotate": 0,     "section": "outbound", "what": "following down the long expo aisle"},
+    {"id": "04", "name": "front_approach",       "clip": "140233", "in": 8,  "out": 30, "rotate": 0,     "section": "outbound", "what": "head-on: vehicle approaches the camera"},
+    {"id": "05", "name": "front_lidar_close",    "clip": "140047", "in": 2,  "out": 15, "rotate": 0,     "section": "outbound", "what": "front close-up, LiDAR dome, visitors passing"},
+    {"id": "06", "name": "front_crowd",          "clip": "140648", "in": 0.5,"out": 8.5,"rotate": 0,     "section": "outbound", "what": "front view, visitors walking past"},
+    {"id": "07", "name": "detail_wheels",        "clip": "135946", "in": 1,  "out": 8,  "rotate": 0,     "section": "meet",     "what": "wheels close-up"},
+    {"id": "08", "name": "detail_front_banner",  "clip": "140321", "in": 1,  "out": 12, "rotate": 0,     "section": "meet",     "what": "front with branding, expo banner behind"},
+    {"id": "09", "name": "detail_side_banner",   "clip": "140348", "in": 1,  "out": 10, "rotate": 0,     "section": "meet",     "what": "side view with expo banner"},
+    {"id": "10", "name": "detail_logo_side_a",   "clip": "140458", "in": 0.5,"out": 5.5,"rotate": 0,     "section": "meet",     "what": "side close-up, Mahindra University logo"},
+    {"id": "11", "name": "detail_logo_side_b",   "clip": "140518", "in": 0.5,"out": 9,  "rotate": 0,     "section": "meet",     "what": "side close-up, logo and wheel"},
+    {"id": "12", "name": "side_visitor_suit",    "clip": "135719", "in": 49, "out": 63, "rotate": 0,     "section": "meet",     "what": "side view with a visitor in a suit"},
+    {"id": "13", "name": "side_wheels_turn",     "clip": "140130", "in": 10, "out": 30, "rotate": "cw",  "section": "meet",     "what": "side, wheels and logo (rotated)"},
+    {"id": "14", "name": "low_angle",            "clip": "140010", "in": 9,  "out": 30, "rotate": "180", "section": "meet",     "what": "very low angle looking up (rotated)"},
+    {"id": "15", "name": "group_with_vehicle",   "clip": "135829", "in": 8,  "out": 40, "rotate": "ccw", "section": "reaction", "what": "visitors gathered around the vehicle (rotated)"},
+    {"id": "16", "name": "carpet_side",          "clip": "135829", "in": 40, "out": 70, "rotate": "ccw", "section": "outbound", "what": "on the red carpet, side view (rotated)"},
+    {"id": "17", "name": "reaction_seated",      "clip": "141407", "in": 0,  "out": 8,  "rotate": 0,     "section": "reaction", "what": "seated visitor watching"},
+    {"id": "18", "name": "crowd_lined_up",       "clip": "140607", "in": 1,  "out": 17, "rotate": 0,     "section": "reaction", "what": "crowd lined up watching, vehicle in the distance"},
+    {"id": "19", "name": "return_person",        "clip": "140711", "in": 0,  "out": 24, "rotate": 0,     "section": "return",   "what": "return leg, person standing by"},
+    {"id": "20", "name": "return_side_wheels",   "clip": "140910", "in": 0,  "out": 8,  "rotate": 0,     "section": "return",   "what": "side close-up of wheels"},
+    {"id": "21", "name": "return_drive",         "clip": "140910", "in": 10, "out": 51, "rotate": "ccw", "section": "return",   "what": "driving back (rotated)"},
+    {"id": "22", "name": "arrival_stall",        "clip": "141016", "in": 0,  "out": 13, "rotate": 0,     "section": "return",   "what": "arrives back at the stall"},
+    {"id": "23", "name": "hall_carpet_end",      "clip": "141407", "in": 36, "out": 53, "rotate": 0,     "section": "return",   "what": "red carpet area, crowd, near the wall"}
+  ]
+}

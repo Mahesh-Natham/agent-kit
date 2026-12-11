@@ -1,0 +1,5 @@
+﻿schema_version: "1.1"
+name: plan-rebuild-of-old-pv-app
+expected_outcome: |
+  An analysis of the old version read from its files (LabVIEW 2018, main VI, features, EXE portability causes first, bugs) and a design spec with a Decisions section, phase 1 = rebuild existing features, a multi-loop architecture with safe shutdown, an installer with runtime and drivers, milestones, and a short numbered list of questions for the user.
+

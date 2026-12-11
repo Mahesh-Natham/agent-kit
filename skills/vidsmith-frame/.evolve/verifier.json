@@ -1,0 +1,7 @@
+{
+  "confirmed": true,
+  "commands": [
+    {"name": "templates-compile", "cmd": "python -m py_compile templates/scripts/build_edit.py templates/scripts/final_mix.py templates/scripts/make_vo.py templates/scripts/make_music_bed.py templates/scripts/make_selects.py templates/scripts/contact_sheet.py templates/scripts/timeline_strips.py templates/scripts/next_name.py", "requires": ["python"]},
+    {"name": "skill-frontmatter", "cmd": "python -c \"import re,sys;t=open('SKILL.md',encoding='utf-8').read();sys.exit(0 if re.match(r'---\\nname: vidsmith-frame\\ndescription: .+\\n---', t) else 1)\"", "requires": ["python"]}
+  ]
+}

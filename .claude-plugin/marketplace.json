@@ -1,12 +1,28 @@
 {
   "name": "agent-kit",
-  "owner": { "name": "Mahesh Natham" },
-  "metadata": { "description": "Plugins written for this agent kit." },
+  "owner": {
+    "name": "Mahesh Natham"
+  },
+  "metadata": {
+    "description": "Plugins written for this agent kit."
+  },
   "plugins": [
     {
       "name": "context-handoff",
       "source": "./plugins/own/context-handoff",
       "description": "Watches real context usage, offers a one-click handoff to a fresh chat at a natural break, and learns its timing and handoff quality over time.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "prompt-forge",
+      "source": "./plugins/own/prompt-forge",
+      "description": "Turns vague requests into clear, researched build prompts using a cheaper model (Haiku or Sonnet) sized to the job, and points the main model at the skills that fit.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "social-media-manager",
+      "source": "./plugins/own/social-media-manager",
+      "description": "Plans a content calendar, turns one idea into LinkedIn, Instagram, X, Reddit and YouTube Shorts drafts in the right voice (Silov company or personal), and publishes each post only after the user approves it.",
       "version": "0.1.0"
     }
   ]

@@ -1,0 +1,5 @@
+ledger.jsonl
+snapshots/
+pending.json
+state.json
+score*.json
