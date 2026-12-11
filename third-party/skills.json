@@ -1,0 +1,41 @@
+{
+  "note": "Skills made by others. Not copied here; scripts/install.ps1 downloads them from their source. Refreshed by scripts/sync.ps1.",
+  "skills": [
+    {
+      "name": "hyperframes",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/hyperframes"
+    },
+    {
+      "name": "hyperframes-cli",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/hyperframes-cli"
+    },
+    {
+      "name": "hyperframes-registry",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/hyperframes-registry"
+    },
+    {
+      "name": "media-use",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/media-use"
+    },
+    {
+      "name": "reverse-any-video",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/reverse-any-video"
+    },
+    {
+      "name": "style-sampling",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "ref": "v0.10.33",
+      "path": "skills/style-sampling"
+    }
+  ]
+}

@@ -14,8 +14,23 @@ function Copy-Clean($src, $dst) {
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $src" }
 }
 
-# 1. user skills (~/.claude/skills)
-Get-ChildItem (Join-Path $claude 'skills') -Directory | ForEach-Object { Copy-Clean $_.FullName (Join-Path $repo "skills\$($_.Name)") }
+# 1. third-party skills: record where they come from (from the skills CLI lock file), don't copy them
+$lockFile = Join-Path $env:USERPROFILE '.agents\.skill-lock.json'
+$thirdParty = @()
+if (Test-Path $lockFile) {
+    $lock = Get-Content $lockFile -Raw | ConvertFrom-Json
+    $entries = foreach ($p in $lock.skills.PSObject.Properties) {
+        $thirdParty += $p.Name
+        [ordered]@{ name = $p.Name; repo = $p.Value.sourceUrl; ref = $p.Value.ref; path = (Split-Path $p.Value.skillPath -Parent).Replace('\','/') }
+    }
+    New-Item -ItemType Directory -Force (Join-Path $repo 'third-party') | Out-Null
+    [ordered]@{ note = 'Skills made by others. Not copied here; scripts/install.ps1 downloads them from their source. Refreshed by scripts/sync.ps1.'; skills = @($entries) } |
+        ConvertTo-Json -Depth 4 | Out-File (Join-Path $repo 'third-party\skills.json') -Encoding utf8
+}
+
+# 2. own user skills (~/.claude/skills), third-party ones left out
+Get-ChildItem (Join-Path $claude 'skills') -Directory | Where-Object { $thirdParty -notcontains $_.Name } |
+    ForEach-Object { Copy-Clean $_.FullName (Join-Path $repo "skills\$($_.Name)") }
 
 # 2. project skills worth keeping (add more paths here)
 $projectSkills = @{

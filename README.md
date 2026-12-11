@@ -20,6 +20,7 @@ My AI agents, skills, plugins, scheduled routines and memory in one place. Give 
   - `vidsmith-frame`: my video-editing workflow and fixes.
   - LabVIEW: `labview-com-test`, `labview-step-coach`, `legacy-app-rebuild`.
   - Workflow: `auto-effort`, `refine`, `mine-skills`.
+- **Third-party skills** (`third-party/skills.json`): skills made by others (the HeyGen HyperFrames video skills). Only their source and version are stored; the installer downloads them.
 - **Routines** (`routines/`), all run in the cloud:
   - daily deadline scan to calendar reminders, 09:00 IST;
   - Sunday weekly review email, 09:00 IST;

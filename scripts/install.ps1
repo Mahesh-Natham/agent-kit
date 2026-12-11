@@ -11,6 +11,30 @@ Get-ChildItem (Join-Path $repo 'skills') -Directory | ForEach-Object {
     else { Copy-Item $_.FullName $dst -Recurse; Write-Host "installed skill: $($_.Name)" }
 }
 
+# Third-party skills: download from their source (third-party/skills.json), one clone per repo+ref.
+$tp = Join-Path $repo 'third-party\skills.json'
+if (Test-Path $tp) {
+    $list = (Get-Content $tp -Raw | ConvertFrom-Json).skills
+    $tmp  = Join-Path $env:TEMP "agent-kit-3p"
+    foreach ($g in ($list | Group-Object repo, ref)) {
+        $first = $g.Group[0]
+        $todo  = $g.Group | Where-Object { -not (Test-Path (Join-Path $skills $_.name)) }
+        if (-not $todo) { $g.Group | ForEach-Object { Write-Host "skip skill (exists): $($_.name)" }; continue }
+        $dir = Join-Path $tmp ([guid]::NewGuid())
+        # sparse, blob-less clone: fetch only the skill folders, not the whole repository
+        $gitArgs = @('-c','advice.detachedHead=false','clone','--depth','1','--filter=blob:none','--sparse','--quiet')
+        if ($first.ref) { $gitArgs += @('--branch', $first.ref) }
+        git @gitArgs $first.repo $dir
+        if ($LASTEXITCODE -eq 0) { git -C $dir sparse-checkout set --no-cone ($todo | ForEach-Object { "/$($_.path)/" }) }
+        if ($LASTEXITCODE -ne 0) { Write-Warning "could not download from $($first.repo)"; continue }
+        foreach ($t in $todo) {
+            Copy-Item (Join-Path $dir $t.path) (Join-Path $skills $t.name) -Recurse
+            Write-Host "installed third-party skill: $($t.name) ($($first.repo) $($first.ref))"
+        }
+        Remove-Item $dir -Recurse -Force
+    }
+}
+
 $cfg = Get-Content (Join-Path $repo 'plugins\plugins.json') -Raw | ConvertFrom-Json
 $cli = Get-Command claude -ErrorAction SilentlyContinue
 $cmds = @()
